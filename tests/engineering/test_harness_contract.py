@@ -26,6 +26,7 @@ WORKFLOWS = (
     "scientific-reproduction.yml",
     "advisory-types.yml",
     "repository-health.yml",
+    "opengrep-qodana.yml",
 )
 
 
@@ -382,6 +383,7 @@ def test_active_ci_uses_checked_local_python_and_platform_guards() -> None:
         "repository-health.yml": assert_repository_health_job_guards,
         "fair-software.yml": assert_fair_metadata_job_guards,
         "community-standards.yml": assert_community_metadata_job_guards,
+        "opengrep-qodana.yml": assert_qodana_job_guards,
     }
     for path in (ROOT / ".github/workflows").glob("*.yml"):
         data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
@@ -488,6 +490,96 @@ def assert_shared_privacy_job_guards(data) -> None:
         "aeb8abbb203f0de52371dce579054106179a47ac"
     )
     assert scanner["with"] == {"profile": "${{ inputs.profile || 'repository' }}"}
+
+
+def assert_qodana_job_guards(data) -> None:
+    """Keep the pinned advisory source scan separate from scientific qualification."""
+    assert set(data) == {"name", "on", "permissions", "concurrency", "jobs"}
+    assert data["permissions"] == {"contents": "read"}
+    assert data["on"] == {"push": {"branches": ["main"]}, "workflow_dispatch": ""}
+    assert data["concurrency"]["cancel-in-progress"] == "false"
+    assert set(data["jobs"]) == {"qodana"}
+    job = data["jobs"]["qodana"]
+    assert set(job) == {"name", "runs-on", "timeout-minutes", "env", "steps"}
+    assert job["runs-on"] == "ubuntu-24.04"
+    assert job["timeout-minutes"] == "20"
+    assert job["env"] == {
+        "SEMGREP_SEND_METRICS": "off",
+        "OPENGREP_SEND_METRICS": "off",
+        "SEMGREP_ENABLE_VERSION_CHECK": "0",
+        "OPENGREP_ENABLE_VERSION_CHECK": "0",
+    }
+    assert len(job["steps"]) == 6
+    harden, checkout, python, environment, acquire, scan = job["steps"]
+    assert set(harden) == {"name", "uses", "with"}
+    assert harden["uses"] == "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c"
+    assert harden["with"] == {"egress-policy": "audit"}
+    assert set(checkout) == {"uses", "with"}
+    assert checkout["uses"] == "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    assert checkout["with"] == {"persist-credentials": "false", "submodules": "false"}
+    assert set(python) == {"uses", "with"}
+    assert python["uses"] == "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+    assert python["with"] == {"python-version-file": ".python-version"}
+    for step in (environment, acquire):
+        assert set(step) == {"name", "shell", "run"}
+        assert step["shell"] == "bash"
+        assert step["run"].startswith("set -euo pipefail\n")
+    runtime = environment["run"]
+    assert "test -e .venv-ci || test -L .venv-ci" in runtime
+    assert "python -m venv --without-pip .venv-ci" in runtime
+    assert ".venv-ci/bin/python -I -" in runtime
+    assert 'platform.python_implementation() != "CPython"' in runtime
+    assert "sys.version_info[:3] != (3, 15, 2)" in runtime
+    assert "sys.prefix == sys.base_prefix" in runtime
+    assert 'Path(sys.prefix).resolve() != Path(".venv-ci").resolve()' in runtime
+    assert '"$GITHUB_WORKSPACE/.venv-ci/bin" >> "$GITHUB_PATH"' in runtime
+    download = acquire["run"]
+    digest = "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
+    assert "https://github.com/opengrep/opengrep/releases/download/v2.0.0/opengrep_linux_x86" in download
+    assert "--proto '=https'" in download and "--proto-redir '=https'" in download
+    assert "--max-filesize 201326592" in download
+    assert "-eq 161274624" in download
+    assert digest in download
+    assert download.index("sha256sum --check --status") < download.index("chmod 0500")
+    assert download.index("chmod 0500") < download.index("--version")
+    assert "= '2.0.0'" in download
+    assert set(scan) == {"name", "uses", "with"}
+    assert scan["uses"] == (
+        "edithatogo/repository-standards/.github/actions/opengrep-qodana-profiles@"
+        "63c3d0b76d975d00b5bf42a74ceca500311934dc"
+    )
+    assert scan["with"] == {
+        "engine_path": "${{ runner.temp }}/opengrep-qodana/opengrep",
+        "engine_version": "2.0.0",
+        "engine_sha256": digest,
+        "source_path": ".",
+        "profiles": "auto",
+    }
+
+
+@pytest.mark.parametrize(
+    ("keys", "value"),
+    [
+        (("permissions", "security-events"), "write"),
+        (("on", "pull_request"), ""),
+        (("jobs", "qodana", "continue-on-error"), "true"),
+        (("jobs", "qodana", "steps", 0, "if"), "false"),
+        (("jobs", "qodana", "steps", 3, "run"), "python --version\n"),
+        (("jobs", "qodana", "steps", 4, "run"), "chmod +x /tmp/opengrep\n"),
+        (("jobs", "qodana", "steps", 5, "uses"), "edithatogo/repository-standards@main"),
+        (("jobs", "qodana", "steps", 5, "with", "source_path"), "src"),
+        (("jobs", "qodana", "steps", 5, "with", "profiles"), "python"),
+        (("jobs", "qodana", "steps", 5, "with", "engine_sha256"), "0" * 64),
+    ],
+)
+def test_qodana_guard_rejects_permission_execution_or_scope_drift(keys, value) -> None:
+    data = yaml.load((ROOT / ".github/workflows/opengrep-qodana.yml").read_text(), Loader=yaml.BaseLoader)
+    target = data
+    for key in keys[:-1]:
+        target = target[key]
+    target[keys[-1]] = value
+    with pytest.raises(AssertionError):
+        assert_qodana_job_guards(data)
 
 
 def assert_reference_job_guards(data, path) -> None:
