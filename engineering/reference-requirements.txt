@@ -10,7 +10,7 @@ Pygments==2.21.0
 matplotlib==3.11.2
 # Engineering contract/property tests, not scientific runtime dependencies.
 jsonschema==4.26.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 hypothesis==6.170.15
 
 # Qualified optional interchange; exercised in required package/test environments.
