@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest an idea for tobac.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Keep credentials, private documents, native bindings and real personal
+        data out of issues. Use SECURITY.md for vulnerabilities.
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: Problem statement
+      description: A clear and concise description of what problem this feature would solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed solution
+      description: A clear and concise description of what you want to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: example-usage
+    attributes:
+      label: Example usage
+      description: Show how the feature would be used (CLI command, Python call, or config).
+    validations:
+      required: false
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Would you be willing to contribute this feature?
+      options:
+        - label: "Yes, I'd be willing to implement this"
+          required: false
+        - label: "No, but I can help with testing"
+          required: false
+        - label: "No, I'm just suggesting the idea"
+          required: false

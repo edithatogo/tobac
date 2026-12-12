@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Advisory
+    url: https://github.com/edithatogo/tobac/security/advisories/new
+    about: Privately report a potential security vulnerability to the maintainer.
+  - name: Tobac support guide
+    url: https://github.com/edithatogo/tobac#readme
+    about: Find the right place to ask a question or report a problem.
