@@ -1,0 +1,40 @@
+name: Documentation Request
+description: Suggest an improvement or addition to tobac documentation.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Keep credentials, private documents, native bindings and real personal
+        data out of issues. Use SECURITY.md for vulnerabilities.
+  - type: textarea
+    id: documentation-area
+    attributes:
+      label: Documentation area
+      description: >-
+        Which part of the tobac documentation needs improvement? (README,
+        AGENTS.md, CONTRIBUTING.md, SECURITY.md, workflow docs, or a new guide.)
+    validations:
+      required: true
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: What is missing, unclear, or outdated in the current documentation?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Describe the documentation change you would like to see.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched for existing documentation issues
+          required: true
+        - label: I have reviewed the current tobac README and contributor guidance
+          required: true
