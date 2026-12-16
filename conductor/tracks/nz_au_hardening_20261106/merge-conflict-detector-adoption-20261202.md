@@ -74,3 +74,32 @@ syntax and source-boundary checks passed. The project-local scientific environme
 sessions, complete suite and `tests/test_workstream_integration.py` were not executed in
 this isolated checkout because their installed dependencies are unavailable. These
 remain actual native gates; no synthetic or document check substitutes for them.
+
+## Inbox reconciliation — 17 December 2026
+
+Reconciled original source `1a1e10e34a727751b2a82dd9a1188379256592dc` with
+receiving main `26bc1a2e52a6610b19adfeb36010652faa67216c`, preserving both histories.
+The earlier two-file proposal now also updates the existing workflow contract tests
+and publication inventory. The caller and immutable central revision are unchanged.
+
+The previous hosted failures were reproduced locally: the generic workflow contract
+rejected every `pull_request_target` observer and assumed every job ran consumer steps;
+the publication inventory omitted both proposed files. A dedicated contract now checks
+this exact observer's event set, read-only permissions, immutable provider/input pair,
+single reusable job, serialization and loop guard. Twenty-two negative cases reject
+privilege, trigger, source, input and execution drift. Other workflows retain their
+existing scientific runtime and PR-event restrictions.
+
+The publication policy adds only the reviewed caller and adoption record. Its historical
+classification binds those two original blobs to the exact original commit, so the
+complete outgoing history remains checked. The private document bindings, legacy
+baseline, retired historical classifications and Git links are unchanged.
+
+The focused harness and publication-boundary suite passed 101 tests on the available
+Linux Python 3.12.16 interpreter. Ruff 0.17.4 formatting and lint passed for the changed
+test file. The staged publication inventory and complete outgoing histories of both
+parents passed the existing boundary validator. The workstream integration test was
+attempted but could not collect because this interpreter does not support the project's
+Python 3.15 lazy-import syntax. Full Nox tests, native Python 3.15.2 qualification,
+security scanning and protected hosted checks on the published head remain gates.
+This source/test repair changes no scientific interface or native admission.
