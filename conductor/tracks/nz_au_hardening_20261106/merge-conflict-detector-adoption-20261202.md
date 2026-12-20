@@ -103,3 +103,54 @@ attempted but could not collect because this interpreter does not support the pr
 Python 3.15 lazy-import syntax. Full Nox tests, native Python 3.15.2 qualification,
 security scanning and protected hosted checks on the published head remain gates.
 This source/test repair changes no scientific interface or native admission.
+
+
+## Receiving-main interpreter routing — 20 December 2026
+
+PR #205 is merged at `d539675015fa6e84c47c921944da29bdc085da21`. Its exact
+pre-merge macOS tests and seven-session qualification succeeded; the deployed
+read-only observer subsequently succeeded on main in run `50470742713`.
+Those observations are separate from the new receiving-main failures.
+
+M3 run `49922585396`, job `153864859065`, and the required engineering
+qualification job `153864860035` both stopped before workloads on runner image
+`macos-26-arm64 20261215.0569.1`. Automatic Python discovery selected a managed
+Python 3.15.2 binary whose complete Python/OpenSSH tuple is not in the accepted
+profile set. The unchanged verifier correctly refused that tuple. The existing
+setup-python route passed with the already-listed tuple in job `153864863729`;
+a newly observed binary hash is not a new qualification.
+
+The bounded follow-up selects the existing immutable setup-python action before
+creating `.venv-ci` in those two failing jobs. Its explicit interpreter path is
+also supplied to uvx and Nox. A real Nox 2026.10.20 probe with repository-local
+Python 3.15.2 confirms the session uses the selected base executable. Forced
+interpreter selection names the environment `.nox/research_m3-venv-ci-bin-python`,
+so M3's standard-library archive unpacker now uses `.venv-ci/bin/python` directly.
+No environment directory is guessed. Existing event scopes, job names, resource
+limits, export checks, signed capsules and profile/admission bytes are retained.
+No M3 scientific source, numerical tolerance or empirical input changes.
+
+Before the edit, the focused harness, publication and workstream suite passed
+153 tests on Linux Python 3.15.2. The candidate selection, including saved-result
+checks, passed 159 tests in 3.97 seconds at 133.1 MiB sampled process-group RSS.
+The exact pinned actionlint 1.7.12 accepted the workflows. The archive unpacker
+restored all 24 committed saved-output files using the explicit bootstrap
+interpreter; this is preservation of historical conditional outputs, not a new
+scientific result. The initial Nox interpreter probe passed at 43.7 MiB sampled RSS; the
+selected uv 0.13.7 backend was then checked explicitly with the same Nox pin.
+Its first scratch invocation used a Noxfile in a nested directory and failed
+relative-path discovery; moving that diagnostic Noxfile to the actual repository
+root layout resolved the diagnostic setup error without changing production code.
+
+The existing engineering and review context profiles exceeded their byte ceilings.
+An explicitly narrowed local four-file context retained the 80,000-byte ceiling,
+mandatory AGENTS/ownership files and both affected complete workflows; source and
+candidate bundles passed. Repository profiles and their limits are unchanged.
+
+Publication still requires the actual repository pre-push boundary, complete
+outgoing-history secret scan and workflow gate on the candidate. The complete
+macOS qualification and explicit M3 workflow dispatch must run on the published
+head before any protected merge. Linux component checks and interpreter selection
+do not qualify the macOS binary tuple, native lineage or scientific admission.
+The existing native owner retains signing and original-material authority. Separate
+Windows OpenSSH and external alint installer failures are not cleared by this fix.

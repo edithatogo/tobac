@@ -203,15 +203,22 @@ jobs:
           version: '0.13.7'
           python-version: '3.15.2'
           enable-cache: false
+      - name: Select the qualified setup-python distribution
+        id: qualified_python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.15.2'
       - name: Select repository-local Python 3.15.2
+        env:
+          QUALIFIED_PYTHON: ${{ steps.qualified_python.outputs.python-path }}
         run: |
-          uv venv --python 3.15.2 .venv-ci
+          uv venv --python "$QUALIFIED_PYTHON" .venv-ci
           .venv-ci/bin/python -c "import sys; print(sys.executable, sys.version); assert sys.version_info[:3] == (3, 15, 2)"
       - name: Authenticate the signed native lineage route
         run: .venv-ci/bin/python -I -S scripts/hosted_lineage.py --configure
       - run: mkdir -p outputs/engineering
       - name: Qualify the macOS engineering and numerical checks
-        run: .venv-ci/bin/python scripts/run_bounded.py --max-rss-mib 4096 --timeout 2400 -- uvx --python 3.15.2 --from nox==2026.10.20 nox --report outputs/engineering/macos-nox-report.json -s strict_all reproduce package security mutation clean_package recovery
+        run: .venv-ci/bin/python scripts/run_bounded.py --max-rss-mib 4096 --timeout 2400 -- uvx --python .venv-ci/bin/python --from nox==2026.10.20 nox --force-python .venv-ci/bin/python --report outputs/engineering/macos-nox-report.json -s strict_all reproduce package security mutation clean_package recovery
       - name: Install checksum-pinned export scanner
         if: ${{ !cancelled() && (success() || hashFiles('outputs/**') != '') }}
         run: sh scripts/install_security_tools.sh
