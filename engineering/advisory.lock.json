@@ -1,38 +1,38 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "advisory",
-  "resolver": "uv 0.13.9 (Homebrew 2026-11-17 aarch64-apple-darwin)",
+  "resolver": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
   "command": [
-    "/opt/homebrew/bin/uv",
+    "/Volume1/Toolchains/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/advisory.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/coverage-reconciliation-20261121/combined-advisory/qualified/advisory.lock",
+    "outputs/engineering/lock-seeded-207/advisory/advisory.lock",
     "--python-version",
     "3.15.2",
     "--upgrade-package",
-    "coverage",
+    "PyYAML",
     "--universal"
   ],
   "resolver_exit_code": 0,
   "inputs": {
     "pyproject.toml": "1fb5faa708887358728abd4accbcde3eac0cdeee04b876e6c6443ae179f32ca0",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "e1845ab04d819c7282b2a480d59cb6fb24e440351180b25668257257ebbbda43",
+    "engineering/reference-requirements.txt": "560c1f9a2bbf1ede2d9d0f666fdf470ef25207aee8e0f7ec34d984bec1d82568",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "b605c8e6530f85df1f52afa34d7cc1e532501493ae6f0d06deddab9a8d80f329",
+    "engineering/test-requirements.txt": "8330f5065a9d89660a5fe80ddf863ac90e5e9f412395b0df395c9049c86c6610",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/advisory.in": "83be6bbb5a6ae644281f5a15652880a5288d4c261a2575d238b194bab37bf237",
     "engineering/voiage.in": "dbf07ea4bbbe8b257c633343686ad48fceb1040a4bf2b29a096f7ae018d2bd6a"
   },
-  "lock_sha256": "1c8f426c3bacdd821051992ca3bea9a712e2b9d7b36361f0eb0643fc16e45d6f",
+  "lock_sha256": "252a846b1108cf98e4d60457d2a463873ae8568b88d4c293909ff99c53369865",
   "seed": {
-    "commit": "08965aefd3510f2e1bace7cad24c00015ef476b9",
+    "commit": "28a6ebfa5e5c0376bcac19b30185ec049465efab",
     "path": "engineering/advisory.lock",
-    "sha256": "3eb10c637325cc57cc12da991b26195cbaa452b7e5b6785fb510e4d5b233450f"
+    "sha256": "1c8f426c3bacdd821051992ca3bea9a712e2b9d7b36361f0eb0643fc16e45d6f"
   },
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
