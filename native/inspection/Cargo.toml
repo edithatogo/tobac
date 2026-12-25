@@ -12,7 +12,7 @@ dapane-decision-fiscal = { git = "https://github.com/edithatogo/dapane.git", rev
 paignia-solve = { git = "https://github.com/edithatogo/paignia.git", rev = "a09c3f8359363b228154c9e07af20a36bf0dcd4e" }
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = { version = "=1.0.157", features = ["raw_value"] }
-sha2 = "=0.11.1"
+sha2 = "=0.11.3"
 
 [lints.rust]
 unsafe_code = "forbid"
