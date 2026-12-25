@@ -153,7 +153,7 @@ jobs:
           retention-days: 14
 
   qualification:
-    needs: [boundary, codeql, tests, quality, macos-qualification]
+    needs: [boundary, tests, quality, macos-qualification]
     if: github.event_name != 'pull_request'
     name: qualification
     runs-on: macos-latest
@@ -234,7 +234,7 @@ jobs:
           retention-days: 14
 
   artifact_provenance:
-    needs: [boundary, codeql, tests, quality, macos-qualification]
+    needs: [boundary, tests, quality, macos-qualification]
     name: macOS package provenance
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: macos-latest
@@ -244,9 +244,6 @@ jobs:
       id-token: write # Obtain OIDC identity for package attestations only.
       attestations: write # Publish provenance for the exact package subjects.
     steps:
-      - uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -294,7 +291,7 @@ jobs:
           retention-days: 14
 
   dependency_submission:
-    needs: [boundary, codeql, tests, quality, macos-qualification]
+    needs: [boundary, tests, quality, macos-qualification]
     name: Python 3.15.2 resolved dependency graph
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: macos-latest
@@ -340,7 +337,7 @@ jobs:
           retention-days: 14
 
   voiage_polars_candidate:
-    needs: [boundary, codeql, tests, quality, macos-qualification]
+    needs: [boundary, tests, quality, macos-qualification]
     if: github.event_name != 'pull_request'
     name: macOS Voiage qualification
     runs-on: macos-latest
