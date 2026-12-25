@@ -213,6 +213,90 @@ def assert_offline_security_caller_contract(data) -> None:
     assert job["with"] == {"enforce_ai": "false"}
 
 
+def assert_merge_conflict_observer_contract(data) -> None:
+    """Allow only the reviewed read-only central observer, without consumer execution."""
+    revision = "815472862ddc38564816363f1d7d98a9a83306dd"
+    assert set(data) == {"name", "on", "permissions", "concurrency", "jobs"}
+    assert data["name"] == "Merge conflict reconciliation"
+    assert data["on"] == {
+        "pull_request_target": {
+            "types": [
+                "opened",
+                "reopened",
+                "synchronize",
+                "edited",
+                "closed",
+                "ready_for_review",
+                "converted_to_draft",
+                "labeled",
+                "unlabeled",
+            ],
+        },
+        "push": {"branches": ["main"]},
+        "workflow_run": {"workflows": ["*"], "types": ["requested", "completed"]},
+        "workflow_dispatch": "",
+        "schedule": [{"cron": "23 3 * * *"}],
+    }
+    assert data["permissions"] == {"contents": "read", "pull-requests": "read"}
+    assert data["concurrency"] == {
+        "group": "merge-conflict-reconciliation",
+        "cancel-in-progress": "false",
+    }
+    assert set(data["jobs"]) == {"reconcile"}
+    job = data["jobs"]["reconcile"]
+    assert set(job) == {"if", "uses", "with"}
+    assert " ".join(job["if"].split()) == (
+        "github.event_name != 'workflow_run' || "
+        "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
+        "github.event.workflow_run.name != 'Estate merge conflict reconciliation' && "
+        "github.event.workflow_run.name != 'Reusable merge conflict reconciliation')"
+    )
+    assert job["uses"] == (
+        "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@" + revision
+    )
+    assert job["with"] == {"standards_revision": revision}
+
+
+@pytest.mark.parametrize(
+    ("keys", "value"),
+    [
+        (("permissions", "contents"), "write"),
+        (("permissions", "pull-requests"), "write"),
+        (("permissions", "id-token"), "write"),
+        (("concurrency", "cancel-in-progress"), "true"),
+        (("concurrency", "group"), "${{ github.ref }}"),
+        (("on", "push", "branches"), ["*"]),
+        (("on", "pull_request_target", "types"), ["opened"]),
+        (("on", "workflow_run", "types"), ["completed"]),
+        (("on", "workflow_dispatch"), {"inputs": {"source": {"default": "main"}}}),
+        (("on", "pull_request"), ""),
+        (("jobs", "reconcile", "if"), "true"),
+        (("jobs", "reconcile", "uses"), "owner/repo/.github/workflows/observer.yml@main"),
+        (("jobs", "reconcile", "with", "standards_revision"), "main"),
+        (("jobs", "reconcile", "with", "standards_revision"), "0" * 40),
+        (("jobs", "reconcile", "with", "execute"), "true"),
+        (("jobs", "reconcile", "secrets"), "inherit"),
+        (("jobs", "reconcile", "permissions"), {"contents": "write"}),
+        (("jobs", "reconcile", "steps"), [{"run": "python consumer.py"}]),
+        (("jobs", "reconcile", "runs-on"), "ubuntu-latest"),
+        (("jobs", "reconcile", "timeout-minutes"), "60"),
+        (("jobs", "reconcile", "continue-on-error"), "true"),
+        (("jobs", "consumer"), {"runs-on": "ubuntu-latest", "steps": []}),
+    ],
+)
+def test_merge_conflict_observer_rejects_privilege_and_execution_drift(keys, value) -> None:
+    data = yaml.load(
+        (ROOT / ".github/workflows/merge-conflict-reconcile.yml").read_text(), Loader=yaml.BaseLoader
+    )
+    assert_merge_conflict_observer_contract(data)
+    target = data
+    for key in keys[:-1]:
+        target = target[key]
+    target[keys[-1]] = value
+    with pytest.raises(AssertionError):
+        assert_merge_conflict_observer_contract(data)
+
+
 def assert_repository_health_job_guards(data) -> None:
     assert set(data["on"]) == {"push", "workflow_dispatch"}
     assert set(data["jobs"]) == {"alint", "repohealth"}
@@ -276,7 +360,10 @@ def test_automatic_pull_request_workflows_are_limited_to_engineering() -> None:
         if path.suffix not in {".yml", ".yaml"}:
             continue
         data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
-        assert "pull_request_target" not in data["on"]
+        if path.name == "merge-conflict-reconcile.yml":
+            assert_merge_conflict_observer_contract(data)
+        else:
+            assert "pull_request_target" not in data["on"]
         assert ("pull_request" in data["on"]) == (path.name == "engineering.yml")
         assert_hosted_push_branches(data, path)
 
@@ -382,6 +469,7 @@ def test_active_ci_uses_checked_local_python_and_platform_guards() -> None:
         "repository-health.yml": assert_repository_health_job_guards,
         "fair-software.yml": assert_fair_metadata_job_guards,
         "community-standards.yml": assert_community_metadata_job_guards,
+        "merge-conflict-reconcile.yml": assert_merge_conflict_observer_contract,
     }
     for path in (ROOT / ".github/workflows").glob("*.yml"):
         data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
