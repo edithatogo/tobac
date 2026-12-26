@@ -2,36 +2,36 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigests",
+    "customManagers:githubActionsVersions"
   ],
+  "timezone": "Australia/Brisbane",
+  "schedule": ["before 6am on Monday"],
+  "labels": ["dependencies"],
   "automerge": false,
-  "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 3,
+  "platformAutomerge": false,
+  "rebaseWhen": "conflicted",
+  "rangeStrategy": "pin",
+  "separateMultipleMajor": true,
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
   "packageRules": [
     {
-      "matchPackageNames": [
-        "numpy",
-        "scipy",
-        "pandas",
-        "matplotlib",
-        "voiage"
-      ],
-      "groupName": "scientific stack qualification",
-      "automerge": false
-    },
-    {
-      "matchManagers": [
-        "github-actions"
-      ],
+      "matchManagers": ["github-actions"],
       "groupName": "verified action pins",
-      "automerge": false
+      "automerge": false,
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "Workflow file changes invalidate the signed native acceptance pins. Do not merge until the owner has renewed and signed the native acceptance capsule for the updated workflow hashes in the same change, otherwise main Actions fail with a stale native acceptance pin."
+      ]
     },
     {
       "matchPackageNames": [
         "ruff",
         "basedpyright",
-        "nox",
         "hypothesis",
+        "nox",
         "pip-audit",
         "zizmor",
         "mutmut",
@@ -76,7 +76,7 @@
   },
   "pip_requirements": {
     "managerFilePatterns": [
-      "/^engineering/(requirements|audit|voiage|ecosystem|analytics|clustering)\\.in$/",
+      "/^engineering/(requirements|audit|voyage|ecosystem|analytics|clustering)\\.in$/",
       "/^engineering/tools-requirements\\.txt$/"
     ]
   },
