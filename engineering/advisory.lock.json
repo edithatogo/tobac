@@ -1,38 +1,31 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "advisory",
-  "resolver": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "resolver": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
   "command": [
-    "/Volume1/Toolchains/bin/uv",
+    "/home/codespace/.python/current/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/advisory.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/engineering/lock-seeded-207/advisory/advisory.lock",
+    ".cand-advisory/advisory.lock",
+    "--universal",
     "--python-version",
-    "3.15.2",
-    "--upgrade-package",
-    "PyYAML",
-    "--universal"
+    "3.15.2"
   ],
   "resolver_exit_code": 0,
   "inputs": {
-    "pyproject.toml": "1fb5faa708887358728abd4accbcde3eac0cdeee04b876e6c6443ae179f32ca0",
+    "pyproject.toml": "a0cd28c9ed9acd3b9324f030bdb2d92f76abe3aa04a30961efe9772b03302a79",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "560c1f9a2bbf1ede2d9d0f666fdf470ef25207aee8e0f7ec34d984bec1d82568",
+    "engineering/reference-requirements.txt": "f60e1e68c67da50acc68a530a492e2616d1eee1cfe2d03cd25426557ab98b866",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "8330f5065a9d89660a5fe80ddf863ac90e5e9f412395b0df395c9049c86c6610",
+    "engineering/test-requirements.txt": "36fe6eb7ac3abeffc70909dd2092bb07d6aaec70d75f1fd38204f4ff1741f052",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/advisory.in": "83be6bbb5a6ae644281f5a15652880a5288d4c261a2575d238b194bab37bf237",
-    "engineering/voiage.in": "dbf07ea4bbbe8b257c633343686ad48fceb1040a4bf2b29a096f7ae018d2bd6a"
+    "engineering/voiage.in": "291bd6478dfd4540081bd79085147703c8d21aabb3a6a9d015a2dcc6e1d18eb5"
   },
-  "lock_sha256": "252a846b1108cf98e4d60457d2a463873ae8568b88d4c293909ff99c53369865",
-  "seed": {
-    "commit": "28a6ebfa5e5c0376bcac19b30185ec049465efab",
-    "path": "engineering/advisory.lock",
-    "sha256": "1c8f426c3bacdd821051992ca3bea9a712e2b9d7b36361f0eb0643fc16e45d6f"
-  },
+  "lock_sha256": "0c1fa962576dac7a21977551c35dc3640420c42c8c49d5e7dd69e19a166628af",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }

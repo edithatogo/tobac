@@ -1,24 +1,24 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "analytics",
-  "resolver": "uv 0.13.7 (Homebrew 2026-11-03 aarch64-apple-darwin)",
+  "resolver": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
   "command": [
-    "/Users/doughnut/.local/bin/uv",
+    "/home/codespace/.python/current/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/analytics.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/nz-au-phase0/analytics3152-latest/analytics.lock",
+    ".cand-analytics/analytics.lock",
     "--universal",
     "--python-version",
     "3.15.2"
   ],
   "resolver_exit_code": 0,
   "inputs": {
-    "engineering/analytics.in": "b21a57fd13c3c70ea808a4423ce1cc7876ac4072f88c315e676a6a8af9f329fb"
+    "engineering/analytics.in": "d233ca911ab1bcafe8de9fbc6834e4658287c3ff13cdb7440fbc656de67fd037"
   },
-  "lock_sha256": "21dac89775fd6054b314b7d0e2407262dd3a78b02b0d3095d65269ec912b8f65",
+  "lock_sha256": "fa2e9aa05c2a46b52d1aa353bde6d79e1b1e59b9035df5a233a5d357dd954e89",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
