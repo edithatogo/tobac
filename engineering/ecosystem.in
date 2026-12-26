@@ -7,7 +7,7 @@ polars==2.2.0
 pyarrow==27.0.0
 patito==0.8.6
 msgspec==0.23.0
-ty==0.0.115
+ty==1.5.0
 pyrefly==1.5.3
 prek==0.6.2
 pytest-gremlins==1.18.0
