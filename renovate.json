@@ -9,6 +9,14 @@
   "prConcurrentLimit": 3,
   "packageRules": [
     {
+      "description": "Coordinate Python updates with the CI runtime assertions and native qualification",
+      "matchManagers": ["pyenv"],
+      "matchFileNames": [".python-version"],
+      "matchPackageNames": ["python"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
       "matchPackageNames": [
         "numpy",
         "scipy",

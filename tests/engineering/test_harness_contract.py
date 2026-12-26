@@ -134,6 +134,29 @@ def test_release_requires_reviewed_lock_and_is_not_public_publication() -> None:
     assert "git push" not in text
 
 
+@pytest.mark.parametrize("name", ["lineage-verifier.yml", "longitudinal.yml"])
+def test_setup_python_uses_the_qualified_repository_interpreter(name: str) -> None:
+    version = (ROOT / ".python-version").read_text().strip()
+    workflow = yaml.load((ROOT / ".github/workflows" / name).read_text(), Loader=yaml.BaseLoader)
+    inputs = [
+        step["with"]["python-version"]
+        for job in workflow["jobs"].values()
+        for step in job.get("steps", [])
+        if step.get("uses", "").startswith("actions/setup-python@")
+    ]
+    assert inputs
+    assert all(value == version for value in inputs)
+
+
+def test_renovate_requires_qualification_for_the_python_version_file() -> None:
+    rules = json.loads((ROOT / "renovate.json").read_text())["packageRules"]
+    rule = next(r for r in rules if r.get("matchManagers") == ["pyenv"])
+    assert rule["matchFileNames"] == [".python-version"]
+    assert rule["matchPackageNames"] == ["python"]
+    assert rule["automerge"] is False
+    assert rule["dependencyDashboardApproval"] is True
+
+
 def test_renovate_covers_profile_inputs_and_keeps_review_gates() -> None:
     data = json.loads((ROOT / "renovate.json").read_text())
     assert data["enabled"] is True

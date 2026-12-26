@@ -40,10 +40,17 @@ hardening when a future analytical package changes semantics or execution inputs
   751abeb. The receipts in #234 predate the updated constraints. Two clean
   checkouts produced identical bytes with uv 0.13.15. Each profile verified
   with the same package names as #234. Version changes include Polars 2.2.0
-  and msgspec 0.23.0. A fresh hash-checked CPython 3.15.2 install passed
-  dependency checks and 283 engineering and workstream tests with four skips.
-  Review the separate interchange extra, which still pins Polars 2.1.0,
-  before qualifying combinations of extras.
+  and msgspec 0.23.0. The interchange extra now uses the same Polars pin as
+  the reference environment. Two fresh resolutions with that metadata
+  retained all seven lockfiles byte for byte and updated the six receipts
+  bound to pyproject.toml. The package and hash lines agree with #235 at
+  864f9f4. Keep macOS wheel acceptance separate.
+- [~] Restore CPython 3.15.2 in the version file and the two setup-python
+  inputs that selected 3.15.3. Route version-file updates through existing
+  dashboard review. A hash-checked install passed dependency checks.
+  The expanded engineering and workstream suite passed 309 tests with four
+  skips. The longitudinal workflow again matches the signed baseline, but
+  14 other workflow hashes still differ. This is not a renewal.
 - [!] Nox stopped before the workload because accepted native lineage inputs
   are unavailable here. The attested route also rejects this host's verifier
   on both d5e8be5 and the candidate. Require the accepted lineage, complete
