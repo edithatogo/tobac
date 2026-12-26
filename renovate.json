@@ -2,23 +2,27 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":semanticCommitTypeAll(chore)",
-    "helpers:pinGitHubActionDigests",
-    "customManagers:githubActionsVersions"
+    "helpers:pinGitHubActionDigests"
   ],
-  "timezone": "Australia/Brisbane",
-  "schedule": ["before 6am on Monday"],
-  "labels": ["dependencies"],
   "automerge": false,
-  "platformAutomerge": false,
-  "rebaseWhen": "conflicted",
-  "rangeStrategy": "pin",
-  "separateMultipleMajor": true,
-  "prHourlyLimit": 2,
-  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 3,
   "packageRules": [
     {
-      "matchManagers": ["github-actions"],
+      "matchPackageNames": [
+        "numpy",
+        "scipy",
+        "pandas",
+        "matplotlib",
+        "voiage"
+      ],
+      "groupName": "scientific stack qualification",
+      "automerge": false
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "verified action pins",
       "automerge": false,
       "dependencyDashboardApproval": true,
@@ -30,8 +34,8 @@
       "matchPackageNames": [
         "ruff",
         "basedpyright",
-        "hypothesis",
         "nox",
+        "hypothesis",
         "pip-audit",
         "zizmor",
         "mutmut",
@@ -76,7 +80,7 @@
   },
   "pip_requirements": {
     "managerFilePatterns": [
-      "/^engineering/(requirements|audit|voyage|ecosystem|analytics|clustering)\\.in$/",
+      "/^engineering/(requirements|audit|voiage|ecosystem|analytics|clustering)\\.in$/",
       "/^engineering/tools-requirements\\.txt$/"
     ]
   },
