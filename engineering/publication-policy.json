@@ -537,6 +537,10 @@
     },
     "3e8cf306fd2d9e3b516818c7a885ff403449a289": {
       ".github/workflows/community-standards.yml": "371ebca2b44787aa1e5a7547bb27b671200efe19"
+    },
+    "1a1e10e34a727751b2a82dd9a1188379256592dc": {
+      ".github/workflows/merge-conflict-reconcile.yml": "3a7c8688a878f555be882e63967146b4d2898547",
+      "conductor/tracks/nz_au_hardening_20261106/merge-conflict-detector-adoption-20261202.md": "66f48f8027ce697f8e55913685b0d98b11fd5926"
     }
   },
   "schema_version": 1,
@@ -1076,6 +1080,13 @@
     "integration/voiage_python315_compatibility_20261026.json",
     "integration/workstream_sync_review_20261025.json",
     "integration/workstream_sync_verification.json",
+    "native/inspection/Cargo.lock",
+    "native/inspection/Cargo.toml",
+    "native/inspection/README.md",
+    "native/inspection/src/main.rs",
+    "native/inspection/tests/fixtures/fiscal-nz-synthetic.json",
+    "native/inspection/tests/inspection.rs",
+    "native/inspection/tests/voiage_handoff.py",
     "noxfile.py",
     "pyproject.toml",
     "renovate.json",
@@ -1253,11 +1264,13 @@
     "src/tobac/retail_case.py",
     "src/tobac/robustness.py",
     "src/tobac/run.py",
+    "src/tobac/strategic_inspection.py",
     "src/tobac/supply.py",
     "src/tobac/value_sensitivity.py",
     "src/tobac_supply/__init__.py",
     "src/tobac_supply/consumption_ledger.py",
     "src/tobac_supply/empirical_longitudinal.py",
+    "src/tobac_supply/kairos_cohort.py",
     "src/tobac_supply/longitudinal.py",
     "src/tobac_supply/py.typed",
     "src/tobac_supply/release_calibration.py",
@@ -1279,6 +1292,7 @@
     "tests/engineering/test_harness_contract.py",
     "tests/engineering/test_parameter_alias_contract.py",
     "tests/engineering/test_hosted_lineage.py",
+    "tests/engineering/test_kairos_cohort.py",
     "tests/engineering/test_lineage_gate.py",
     "tests/engineering/test_lineage_recovery.py",
     "tests/engineering/test_lock_receipts.py",
@@ -1395,6 +1409,9 @@
     "tests/engineering/test_clustering_packet.py",
     "CONTRIBUTING.md",
     ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/ISSUE_TEMPLATE/documentation.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
     "conductor/tracks/nz_au_hardening_20261106/task-card.md",
     "conductor/tracks/nz_au_hardening_20261106/progress.md",
     "docs/coordination/WORKSTREAM_SYNC_through_20261107.md",
@@ -1520,7 +1537,9 @@
     "integration/archive/scientific-lineage-checkpoint_replay_20261122.json",
     ".github/workflows/community-standards.yml",
     ".github/workflows/opengrep-qodana.yml",
-    "conductor/roadmap/cicd_hardening_20261025/qodana-20261130.md"
+    "conductor/roadmap/cicd_hardening_20261025/qodana-20261130.md",
+    ".github/workflows/merge-conflict-reconcile.yml",
+    "conductor/tracks/nz_au_hardening_20261106/merge-conflict-detector-adoption-20261202.md"
   ],
   "local_documents": {
     "requests/m2_20261027/README.md": "c66d82b0c486f1c968a00e46566733be2b1674c0e7f101dc29d127be6e62bc68",

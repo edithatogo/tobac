@@ -1,36 +1,36 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "runtime",
-  "resolver": "uv 0.13.9 (Homebrew 2026-11-17 aarch64-apple-darwin)",
+  "resolver": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
   "command": [
-    "/opt/homebrew/bin/uv",
+    "/Volume1/Toolchains/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/requirements.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/coverage-reconciliation-20261121/locks-runtime/requirements.lock",
+    "outputs/engineering/lock-seeded-207/runtime/requirements.lock",
     "--python-version",
     "3.15.2",
     "--upgrade-package",
-    "coverage",
+    "PyYAML",
     "--universal"
   ],
   "resolver_exit_code": 0,
   "inputs": {
     "pyproject.toml": "1fb5faa708887358728abd4accbcde3eac0cdeee04b876e6c6443ae179f32ca0",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "e1845ab04d819c7282b2a480d59cb6fb24e440351180b25668257257ebbbda43",
+    "engineering/reference-requirements.txt": "560c1f9a2bbf1ede2d9d0f666fdf470ef25207aee8e0f7ec34d984bec1d82568",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "b605c8e6530f85df1f52afa34d7cc1e532501493ae6f0d06deddab9a8d80f329",
+    "engineering/test-requirements.txt": "8330f5065a9d89660a5fe80ddf863ac90e5e9f412395b0df395c9049c86c6610",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68"
   },
-  "lock_sha256": "25d97048035b6643d0f4a0ed0550bfabe62364261b63b02466e2d5f92c793ab1",
+  "lock_sha256": "0d2b22932e1d8a64df63a5a50c87d46f35a4e3d6eaddaffa65d8e472ba7e4139",
   "seed": {
-    "commit": "84239878084f6bd2b1d4a7b7b2e57e2611bdd7e9",
+    "commit": "28a6ebfa5e5c0376bcac19b30185ec049465efab",
     "path": "engineering/requirements.lock",
-    "sha256": "e1bca03724f84f85dbabb8c8d4ebf8442363071317307a7ec5d601315375e726"
+    "sha256": "25d97048035b6643d0f4a0ed0550bfabe62364261b63b02466e2d5f92c793ab1"
   },
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
