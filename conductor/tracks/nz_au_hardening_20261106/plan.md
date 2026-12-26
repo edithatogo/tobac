@@ -29,3 +29,21 @@ hardening when a future analytical package changes semantics or execution inputs
 - [x] Scope `scripts/run_bounded.py` macOS process-group RSS sampling (`ps -g <pgid> -o pgid=,rss=`) in alignment with `repository-standards` so uninterruptible third-party processes cannot stall system-wide `ps -axo` scans during test or `pre-push` execution.
 - [ ] Separate the Runner Closure Merkle Root from the Candidate Evidence Registry Merkle Root in `hosted_lineage.py` / `lineage_preflight.py` (with `archive-govt-nz`) so staging candidate evidence packs does not invalidate unchanged runner closures.
 - [x] Expand deterministic Hypothesis metamorphic property checks across `dynamic.py`, `health.py`, `partial_identification.py` and `information.py` (time-subdivision convergence, constraint monotonicity and Blackwell garbling monotonicity).
+
+### Public CI maintenance, 26 December 2026
+
+- [~] Bind the read-only conflict observer to completion of Engineering
+  qualification. Keep the CodeQL dependency on the downstream jobs and
+  check the exact Scorecard and runtime pins. The current workflow linter
+  understands the cache setting on a reusable call.
+- [~] Regenerated all seven stale lock and receipt pairs twice from d5e8be5.
+  The two outputs match byte for byte and all profile verifications passed.
+  No packages entered or left the profiles. Resolved versions changed,
+  including NumPy 2.5.5. The hash-checked runtime install and 283 engineering
+  and workstream tests passed with four skips on CPython 3.15.2. The local
+  publication guard passed.
+- [!] Nox stopped before the workload because accepted native lineage inputs
+  are unavailable here. The attested route also rejects this host's verifier
+  on both d5e8be5 and the candidate. Require the accepted lineage, complete
+  suite, macOS and M3 evidence before integration. Leave signed artifacts,
+  scientific inputs and acceptance criteria intact.

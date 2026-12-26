@@ -97,7 +97,12 @@ def test_newest_ecosystem_is_a_separate_canary_not_a_reference_overwrite() -> No
     assert "--no-build-isolation" in code
     config = tomllib.loads((ROOT / "pyproject.toml").read_text())
     assert config["project"]["requires-python"] == ">=3.15.2,<3.16"
-    assert config["project"]["dependencies"] == ["numpy==2.5.4", "scipy==1.18.1"]
+    assert config["project"]["dependencies"] == ["numpy==2.5.5", "scipy==1.18.1"]
+    reference = (ROOT / "engineering/reference-requirements.txt").read_text().splitlines()
+    runtime = (ROOT / "engineering/requirements.lock").read_text().splitlines()
+    for pin in config["project"]["dependencies"]:
+        assert pin in reference
+        assert any(line.split()[:1] == [pin] for line in runtime)
     assert "sys.version_info[:3] == (3, 15, 2)" in code
     strict = ast.parse(code)
     strict_session = next(n for n in strict.body if isinstance(n, ast.FunctionDef) and n.name == "strict_all")
@@ -216,25 +221,12 @@ def assert_offline_security_caller_contract(data) -> None:
 
 def assert_merge_conflict_observer_contract(data) -> None:
     """Allow only the reviewed read-only central observer, without consumer execution."""
-    revision = "815472862ddc38564816363f1d7d98a9a83306dd"
+    revision = "f94e23c96bc1a5804a15a0c13d718cc304c72c40"
     assert set(data) == {"name", "on", "permissions", "concurrency", "jobs"}
     assert data["name"] == "Merge conflict reconciliation"
     assert data["on"] == {
-        "pull_request_target": {
-            "types": [
-                "opened",
-                "reopened",
-                "synchronize",
-                "edited",
-                "closed",
-                "ready_for_review",
-                "converted_to_draft",
-                "labeled",
-                "unlabeled",
-            ],
-        },
         "push": {"branches": ["main"]},
-        "workflow_run": {"workflows": ["*"], "types": ["requested", "completed"]},
+        "workflow_run": {"workflows": ["Engineering qualification"], "types": ["completed"]},
         "workflow_dispatch": "",
         "schedule": [{"cron": "23 3 * * *"}],
     }
@@ -245,7 +237,8 @@ def assert_merge_conflict_observer_contract(data) -> None:
     }
     assert set(data["jobs"]) == {"reconcile"}
     job = data["jobs"]["reconcile"]
-    assert set(job) == {"if", "uses", "with"}
+    assert set(job) == {"if", "uses", "with", "cache-mode"}
+    assert job["cache-mode"] == "none"
     assert " ".join(job["if"].split()) == (
         "github.event_name != 'workflow_run' || "
         "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
@@ -258,6 +251,15 @@ def assert_merge_conflict_observer_contract(data) -> None:
     assert job["with"] == {"standards_revision": revision}
 
 
+def test_merge_conflict_observer_follows_active_engineering_name() -> None:
+    workflows = ROOT / ".github/workflows"
+    observer = yaml.load((workflows / "merge-conflict-reconcile.yml").read_text(), Loader=yaml.BaseLoader)
+    engineering = yaml.load((workflows / "engineering.yml").read_text(), Loader=yaml.BaseLoader)
+    assert_merge_conflict_observer_contract(observer)
+    assert observer["on"]["workflow_run"]["workflows"] == [engineering["name"]]
+    assert "pull_request" in engineering["on"]
+
+
 @pytest.mark.parametrize(
     ("keys", "value"),
     [
@@ -267,8 +269,11 @@ def assert_merge_conflict_observer_contract(data) -> None:
         (("concurrency", "cancel-in-progress"), "true"),
         (("concurrency", "group"), "${{ github.ref }}"),
         (("on", "push", "branches"), ["*"]),
-        (("on", "pull_request_target", "types"), ["opened"]),
-        (("on", "workflow_run", "types"), ["completed"]),
+        (("on", "pull_request_target"), {"types": ["opened"]}),
+        (("on", "workflow_run", "workflows"), ["*"]),
+        (("on", "workflow_run", "workflows"), ["Merge conflict reconciliation"]),
+        (("jobs", "reconcile", "cache-mode"), "write"),
+        (("on", "workflow_run", "types"), ["requested", "completed"]),
         (("on", "workflow_dispatch"), {"inputs": {"source": {"default": "main"}}}),
         (("on", "pull_request"), ""),
         (("jobs", "reconcile", "if"), "true"),
@@ -624,7 +629,8 @@ def assert_qodana_job_guards(data) -> None:
     download = acquire["run"]
     digest = "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
     assert "https://github.com/opengrep/opengrep/releases/download/v2.0.0/opengrep_linux_x86" in download
-    assert "--proto '=https'" in download and "--proto-redir '=https'" in download
+    assert "--proto '=https'" in download
+    assert "--proto-redir '=https'" in download
     assert "--max-filesize 201326592" in download
     assert "-eq 161274624" in download
     assert digest in download
@@ -791,7 +797,7 @@ def assert_scorecard_job_guards(data) -> None:
     assert all("run" not in step for step in job["steps"])
     assert job["steps"][0]["with"]["persist-credentials"] == "false"
     analysis = job["steps"][1]
-    assert analysis["uses"] == "ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e"
+    assert analysis["uses"] == "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5"
     assert analysis["with"]["results_format"] == "sarif"
     assert analysis["with"]["results_file"] == "results.sarif"
     publish = " ".join(analysis["with"]["publish_results"].split())
