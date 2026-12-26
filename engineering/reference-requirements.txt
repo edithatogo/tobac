@@ -14,7 +14,7 @@ PyYAML==6.0.5
 hypothesis==6.177.3
 
 # Qualified optional interchange; exercised in required package/test environments.
-pyarrow==26.0.1
+pyarrow==27.0.0
 polars==2.2.0
 patito==0.8.6
 msgspec==0.23.0
