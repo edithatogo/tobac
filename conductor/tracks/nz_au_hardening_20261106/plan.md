@@ -65,3 +65,11 @@ hardening when a future analytical package changes semantics or execution inputs
   The 36 installed packages passed dependency checks. The bounded suite
   passed 309 tests with four skips. The four changed workflows passed
   actionlint. Signed qualification and platform evidence remain open.
+- [~] Reconciled #236 and #237 after the observer passed on 31185ad.
+  PyArrow 27 conflicted with published voiage 3.1.0 in the voiage,
+  ecosystem and advisory resolutions. Keep 26.0.1 for those shared inputs
+  until a compatible release is qualified. Allow standalone analytics to
+  use 27.0.0 and retain ty 1.5.0. Two independent regenerations agreed on
+  all seven locks and receipts. Renovate applied the limit only to the
+  six shared files across major, minor and patch updates. Confirm the
+  new checkout against the accepted lineage and native platform gates.

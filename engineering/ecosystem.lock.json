@@ -25,8 +25,8 @@
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/voiage.in": "703e0873562f378d8a4eb872636e94bb3186e19961d286123d23034b273d2c7d",
     "engineering/voiage-build-requirements.txt": "3093c7e4927cf0ee615641e05a3df2918f063a8e0f2c171722c9bc2c19767725",
-    "engineering/ecosystem.in": "fe27b33a77ec126f32ec6d3bef3e85cb36d844a4da8392c794ad99a4a6001f62"
+    "engineering/ecosystem.in": "db56b0f7a6fde7f6d8e92d7f8c6e2b7501c27b2903c83b83b158bf94d11ac202"
   },
-  "lock_sha256": "cac56cdb385dd2d1bded5ba71c65ada0603dedc9cd7eba66bb900acab36740a4",
+  "lock_sha256": "2ea93bdb3a8301cc252be2bd910d6a6c2776bed7645f1d47abf218fa00f7402a",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }

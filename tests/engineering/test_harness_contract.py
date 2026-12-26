@@ -157,6 +157,31 @@ def test_renovate_requires_qualification_for_the_python_version_file() -> None:
     assert rule["dependencyDashboardApproval"] is True
 
 
+def test_voiage_31_pyarrow_compatibility_is_scoped_to_consumer_inputs() -> None:
+    """Released voiage 3.1 requires Arrow 26. The standalone analytics lock is separate."""
+    rules = json.loads((ROOT / "renovate.json").read_text())["packageRules"]
+    rule = next(r for r in rules if r.get("matchPackageNames") == ["pyarrow"])
+    assert rule["allowedVersions"] == ">=26.0.0,<27"
+    assert rule["automerge"] is False
+    assert set(rule["matchFileNames"]) == {
+        "pyproject.toml",
+        "engineering/reference-requirements.txt",
+        "engineering/voiage.in",
+        "engineering/ecosystem.in",
+        "engineering/voiage-published-requirements.in",
+        "engineering/voiage-published-requirements.txt",
+    }
+    inputs = (ROOT / "engineering/voiage.in").read_text().splitlines()
+    assert "voiage==3.1.0" in inputs
+    pin = next(line for line in inputs if line.startswith("pyarrow=="))
+    assert pin.startswith("pyarrow==26.")
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    assert pin in project["project"]["optional-dependencies"]["interchange"]
+    for path in rule["matchFileNames"]:
+        if path != "pyproject.toml":
+            assert any(line.split()[:1] == [pin] for line in (ROOT / path).read_text().splitlines())
+
+
 def test_renovate_covers_profile_inputs_and_keeps_review_gates() -> None:
     data = json.loads((ROOT / "renovate.json").read_text())
     assert data["enabled"] is True

@@ -80,6 +80,20 @@
       "matchPackageNames": ["jax", "jaxlib"],
       "groupName": "JAX ecosystem qualification",
       "automerge": false
+    },
+    {
+      "description": "Keep the published voiage 3.1 environments on its supported PyArrow range",
+      "matchPackageNames": ["pyarrow"],
+      "matchFileNames": [
+        "pyproject.toml",
+        "engineering/reference-requirements.txt",
+        "engineering/voiage.in",
+        "engineering/ecosystem.in",
+        "engineering/voiage-published-requirements.in",
+        "engineering/voiage-published-requirements.txt"
+      ],
+      "allowedVersions": ">=26.0.0,<27",
+      "automerge": false
     }
   ],
   "enabled": true,
