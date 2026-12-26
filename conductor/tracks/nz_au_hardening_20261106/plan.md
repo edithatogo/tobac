@@ -56,3 +56,12 @@ hardening when a future analytical package changes semantics or execution inputs
   on both d5e8be5 and the candidate. Require the accepted lineage, complete
   suite, macOS and M3 evidence before integration. Leave signed artifacts,
   scientific inputs and acceptance criteria intact.
+- [~] Public branch 8fe8683 received the observer and lock input repair.
+  Its manual observer run 51957306661 was cancelled before a job started.
+  Reconciled 6a0a41f with #235 at 7080af9. All seven sets of dependency
+  rows and hashes agree with #235. Keep its analytics pair. The six other
+  profiles bind the amended manifest and reproduce with the workflow's
+  uv 0.13.15 and a portable invocation. All seven receipts verified.
+  The 36 installed packages passed dependency checks. The bounded suite
+  passed 309 tests with four skips. The four changed workflows passed
+  actionlint. Signed qualification and platform evidence remain open.
