@@ -36,12 +36,14 @@ hardening when a future analytical package changes semantics or execution inputs
   qualification. Keep the CodeQL dependency on the downstream jobs and
   check the exact Scorecard and runtime pins. The current workflow linter
   understands the cache setting on a reusable call.
-- [~] Regenerated all seven stale lock and receipt pairs twice from d5e8be5.
-  The two outputs match byte for byte and all profile verifications passed.
-  No packages entered or left the profiles. Resolved versions changed,
-  including NumPy 2.5.5. The hash-checked runtime install and 283 engineering
-  and workstream tests passed with four skips on CPython 3.15.2. The local
-  publication guard passed.
+- [~] Rebuilt all seven lock and receipt pairs from the current inputs at
+  751abeb. The receipts in #234 predate the updated constraints. Two clean
+  checkouts produced identical bytes with uv 0.13.15. Each profile verified
+  with the same package names as #234. Version changes include Polars 2.2.0
+  and msgspec 0.23.0. A fresh hash-checked CPython 3.15.2 install passed
+  dependency checks and 283 engineering and workstream tests with four skips.
+  Review the separate interchange extra, which still pins Polars 2.1.0,
+  before qualifying combinations of extras.
 - [!] Nox stopped before the workload because accepted native lineage inputs
   are unavailable here. The attested route also rejects this host's verifier
   on both d5e8be5 and the candidate. Require the accepted lineage, complete

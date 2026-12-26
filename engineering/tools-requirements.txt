@@ -1,11 +1,11 @@
 # Verified published versions on 2026-10-24; transitive hash lock is a separate gate.
 nox==2026.10.20
-virtualenv==21.15.6  # transitive nox tool; pinned to clear CVE-2026-1137xx
-ruff==0.17.4
-basedpyright==1.40.2
+virtualenv==21.19.0  # transitive nox tool; pinned to clear CVE-2026-1137xx
+ruff==0.17.8
+basedpyright==1.40.3
 pip-audit==2.10.1
-zizmor==1.32.0
-mutmut==3.8.1
+zizmor==1.33.1
+mutmut==3.10.0
 scalene==2.4.0
 pre-commit==4.7.0
 setuptools==84.2.1
@@ -14,4 +14,4 @@ setuptools==84.2.1
 scipy-stubs==1.18.1.1
 types-jsonschema==4.26.0.20261223
 # Strict checks resolve the opt-in synthetic qualifier's exercised runtime API.
-scikit-learn==1.9.1
+scikit-learn==1.10.0
