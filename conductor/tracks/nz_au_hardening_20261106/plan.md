@@ -87,3 +87,8 @@ hardening when a future analytical package changes semantics or execution inputs
   the supported project range. Keep the exact Python 3.15.2 qualification
   checks for lineage, longitudinal work and Qodana. Four tests still coupled
   the pins after the 3.15.3 development update. Verify both runtimes separately.
+- [~] Reconcile #244 and #243 after the observer passed on 4942bdb.
+  Keep the single Renovate cap on PyArrow proposals and the published
+  requirements with rpds-py 2026.12.2. Check the shared Python inputs
+  against the published voiage pin and leave the standalone analytics lock
+  intact. Revisit the cap when the provider supports Arrow 27.
