@@ -24,6 +24,8 @@ jobs:
         - audit
         - voiage
         - ecosystem
+        - advisory
+        - clustering
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
@@ -50,7 +52,7 @@ jobs:
       run: |-
         case "$LOCK_PROFILE" in
           runtime) LOCK_NAME=requirements ;;
-          audit|voiage|ecosystem) LOCK_NAME="$LOCK_PROFILE" ;;
+          audit|voiage|ecosystem|advisory|clustering) LOCK_NAME="$LOCK_PROFILE" ;;
           *) exit 1 ;;
         esac
         echo "LOCK_NAME=$LOCK_NAME" >> "$GITHUB_ENV"
