@@ -607,7 +607,7 @@ def assert_qodana_job_guards(data) -> None:
     assert checkout["with"] == {"persist-credentials": "false", "submodules": "false"}
     assert set(python) == {"uses", "with"}
     assert python["uses"] == "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
-    assert python["with"] == {"python-version-file": ".python-version"}
+    assert python["with"] == {"python-version": "3.15.2"}
     for step in (environment, acquire):
         assert set(step) == {"name", "shell", "run"}
         assert step["shell"] == "bash"
@@ -624,7 +624,8 @@ def assert_qodana_job_guards(data) -> None:
     download = acquire["run"]
     digest = "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
     assert "https://github.com/opengrep/opengrep/releases/download/v2.0.0/opengrep_linux_x86" in download
-    assert "--proto '=https'" in download and "--proto-redir '=https'" in download
+    assert "--proto '=https'" in download
+    assert "--proto-redir '=https'" in download
     assert "--max-filesize 201326592" in download
     assert "-eq 161274624" in download
     assert digest in download
