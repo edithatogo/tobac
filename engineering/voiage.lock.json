@@ -1,16 +1,16 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "voiage",
-  "resolver": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
   "command": [
-    "/home/codespace/.python/current/bin/uv",
+    "/opt/hostedtoolcache/uv/0.13.15/x86_64/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/voiage.in",
     "--generate-hashes",
     "--output-file",
-    ".cand-voiage/voiage.lock",
+    "outputs/engineering/lock-candidate/voiage.lock",
     "--python-version",
     "3.15.2",
     "--python-platform",
@@ -20,13 +20,13 @@
   "inputs": {
     "pyproject.toml": "f9c7fe193d0a4b3b1e40aaabeea0ad035f061c01af85b3585f8b20d865ade265",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "26e6f1aff89ebc83494ee2d6ad0678a46f494418efc45c0eabf2b89f656d1d69",
+    "engineering/reference-requirements.txt": "bfcc44c8966efeaf3460e2a28c70d02bfe4e82050bfbc934991c09a6b731efe6",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "36fe6eb7ac3abeffc70909dd2092bb07d6aaec70d75f1fd38204f4ff1741f052",
+    "engineering/test-requirements.txt": "8b6817c4117f9bcde22e5ef69d844ef7ce50f4573b0e1c6710f0c0c8389c2ee0",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/voiage.in": "703e0873562f378d8a4eb872636e94bb3186e19961d286123d23034b273d2c7d",
     "engineering/voiage-build-requirements.txt": "3093c7e4927cf0ee615641e05a3df2918f063a8e0f2c171722c9bc2c19767725"
   },
-  "lock_sha256": "e05f40088d34892cd549baac66c520fc09f67114b9e70e4547fc5ce38f31580a",
+  "lock_sha256": "cf74d22484c45b139142d447c7250cb0d57df00f9749676dfdd4a10f387b6329",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
