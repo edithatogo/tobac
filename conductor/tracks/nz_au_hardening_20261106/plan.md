@@ -73,3 +73,9 @@ hardening when a future analytical package changes semantics or execution inputs
   all seven locks and receipts. Renovate applied the limit only to the
   six shared files across major, minor and patch updates. Confirm the
   new checkout against the accepted lineage and native platform gates.
+- [~] Reconcile the observer branch with #238 and #239. Keep Python 3.15.2,
+  PyArrow 26.0.1 across the updated profiles, ty 1.5.0 and scipy-stubs
+  1.18.1.3. Align interchange with the longitudinal Polars 2.2.0 pin.
+  Stale clustering and audit inputs required new locks. Two uv 0.13.15
+  resolutions reproduced all seven lock files and receipts. Check the
+  committed snapshot and native qualification separately before reception.

@@ -23,8 +23,8 @@
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
     "engineering/test-requirements.txt": "36fe6eb7ac3abeffc70909dd2092bb07d6aaec70d75f1fd38204f4ff1741f052",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
-    "engineering/clustering.in": "e2f50327433641c2996ca45d48fe020cdfe45c7dd67afee6318a92af4c7bdbae"
+    "engineering/clustering.in": "94c70d98373a7c9856eedb1bee15c67b5a0585f5dba907ca155da23fb1086b51"
   },
-  "lock_sha256": "cf88ccd61d39879910f08b17f5c11991063f17ad713943a65b9180586724cd86",
+  "lock_sha256": "859cb555de64ddad7fc7c3b468a19ffd0bdb54a5d30b519235971fc93ab9170a",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }

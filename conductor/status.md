@@ -43,6 +43,19 @@ new collection and external submission outside its scope.
   [maintenance guide](../docs/engineering/DEPENDENCY_MAINTENANCE.md) gives
   the lock, security and dependency graph requirements.
 
+## Dependency qualification on 27 December 2026
+
+[PR 238](https://github.com/edithatogo/tobac/pull/238) restores Python 3.15.2
+and PyArrow 26.0.1. The [resolver on main](https://github.com/edithatogo/tobac/actions/runs/52190447365)
+rejected PyArrow 27 because Voiage 3.1.0 requires an earlier major version.
+[Candidate 750c38a](https://github.com/edithatogo/tobac/actions/runs/52190965327)
+passed all four Linux resolution and hash-install jobs. The ecosystem lock
+updates ty to 1.5.0. All seven local lock receipts match their inputs.
+
+The November 22 native signature verifies, but 14 workflow files and the
+runtime lock differ from the signed inventory. A new qualified native run
+and signed receipt remain outstanding. The scientific scope is unchanged.
+
 ## Verification and remaining work
 
 - Baseline `5809c50` passed [alint and RepoHealth](https://github.com/edithatogo/tobac/actions/runs/44985096496).

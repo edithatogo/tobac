@@ -25,8 +25,8 @@
     "engineering/test-requirements.txt": "36fe6eb7ac3abeffc70909dd2092bb07d6aaec70d75f1fd38204f4ff1741f052",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/audit.in": "95134db9c7e3e0f7fbee4c506cfa8d4b89a0651dab3f0d94a86c5e9fcf7bb507",
-    "engineering/tools-requirements.txt": "2e9de8678b01132464cb5e84d33ea69db1f9994016087a957ece2d01ea0b39c7"
+    "engineering/tools-requirements.txt": "83edd15df9578853aeb3fc4f6313200223f2cf7bfb7e901a98aeb8a4cc001a60"
   },
-  "lock_sha256": "e62a34a93f47bb2d612017ca35f0b8e9d06d535e7392ea60487ba61ee09a6d16",
+  "lock_sha256": "9743872ecaf63db16fc785612efcb9a05cf6929b12696ffa14fc63821c50590b",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
