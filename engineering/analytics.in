@@ -1,6 +1,6 @@
 # Isolated analytical orchestration; separate from scientific reference promotion.
 snakemake==9.27.2
 polars==2.2.0
-pyarrow==26.0.1
+pyarrow==27.0.0
 jsonschema==4.26.0
 ruff==0.17.8
