@@ -43,6 +43,25 @@ new collection and external submission outside its scope.
   [maintenance guide](../docs/engineering/DEPENDENCY_MAINTENANCE.md) gives
   the lock, security and dependency graph requirements.
 
+## Dependency qualification on 28 December 2026
+
+Python 3.15.3 is the local development default. The signature verifier,
+Nox sessions, dependency resolver and Qodana checks still require an
+explicit Python 3.15.2 interpreter. Ruff 0.17.8 limits its encoding warning
+to earlier Python targets because UTF-8 became the default in 3.15. The
+encoding counterexample now uses a 3.14 lint target. All nine policy tests
+passed locally on Python 3.15.3 with the repository lint target unchanged.
+
+[Run 52192675977](https://github.com/edithatogo/tobac/actions/runs/52192675977)
+resolved, installed with hashes and checked all six affected profiles on Linux
+x86_64 with Python 3.15.2. The candidate combines the SciPy stubs, JSON Schema
+stubs and Hypothesis updates in PRs #239, #240 and #242. The two typing
+dependencies numpy-typing-compat and optype also advanced. All seven receipt
+checks pass against the new inputs, including unchanged analytics.
+
+This checks Linux dependencies only. The signed native inventory still needs
+renewal by the qualified signer. There is no new scientific acceptance.
+
 ## Dependency qualification on 27 December 2026
 
 [PR 238](https://github.com/edithatogo/tobac/pull/238) restores Python 3.15.2
