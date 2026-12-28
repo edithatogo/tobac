@@ -19,11 +19,11 @@
   "inputs": {
     "pyproject.toml": "4ab0fced9b6c844b6f35ed89e2348b4f5ff702f66c94917cce31d477dafa95ed",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "26e6f1aff89ebc83494ee2d6ad0678a46f494418efc45c0eabf2b89f656d1d69",
+    "engineering/reference-requirements.txt": "bfcc44c8966efeaf3460e2a28c70d02bfe4e82050bfbc934991c09a6b731efe6",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "36fe6eb7ac3abeffc70909dd2092bb07d6aaec70d75f1fd38204f4ff1741f052",
+    "engineering/test-requirements.txt": "8b6817c4117f9bcde22e5ef69d844ef7ce50f4573b0e1c6710f0c0c8389c2ee0",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68"
   },
-  "lock_sha256": "d83a28dc30156bafda106c635f041cda392ef5ec186f01a54ff12c18f5da9b2e",
+  "lock_sha256": "d6d60d3640efbf200a9ce9955634cca797c737c8306729b5e75fd6cd6a082838",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }

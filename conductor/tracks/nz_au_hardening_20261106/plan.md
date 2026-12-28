@@ -79,3 +79,7 @@ hardening when a future analytical package changes semantics or execution inputs
   Stale clustering and audit inputs required new locks. Two uv 0.13.15
   resolutions reproduced all seven lock files and receipts. Check the
   committed snapshot and native qualification separately before reception.
+- [~] Receive #240 and #242 on the same candidate. Preserve the new
+  types-jsonschema and Hypothesis pins. All seven regenerated resolutions
+  match every package and hash on #242. Only the portable command header
+  and the receipts change. Two independent uv runs agreed byte for byte.

@@ -19,13 +19,13 @@
   "inputs": {
     "pyproject.toml": "4ab0fced9b6c844b6f35ed89e2348b4f5ff702f66c94917cce31d477dafa95ed",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "26e6f1aff89ebc83494ee2d6ad0678a46f494418efc45c0eabf2b89f656d1d69",
+    "engineering/reference-requirements.txt": "bfcc44c8966efeaf3460e2a28c70d02bfe4e82050bfbc934991c09a6b731efe6",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "36fe6eb7ac3abeffc70909dd2092bb07d6aaec70d75f1fd38204f4ff1741f052",
+    "engineering/test-requirements.txt": "8b6817c4117f9bcde22e5ef69d844ef7ce50f4573b0e1c6710f0c0c8389c2ee0",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
-    "engineering/advisory.in": "83be6bbb5a6ae644281f5a15652880a5288d4c261a2575d238b194bab37bf237",
+    "engineering/advisory.in": "096992101c1b62e3d741cf7e14ee97f63880828441da29697bdecbefb17fa4b9",
     "engineering/voiage.in": "703e0873562f378d8a4eb872636e94bb3186e19961d286123d23034b273d2c7d"
   },
-  "lock_sha256": "1392633a0cf8190b2e8a360e42d49017c728916096c7f3e1c9765eb5e9b69e9e",
+  "lock_sha256": "bd99a83a19e2febbf386b6c87983784d98e3809fe7b496009e0aee5c358451da",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
