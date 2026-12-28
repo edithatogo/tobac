@@ -40,6 +40,8 @@ def test_preview_and_stable_rules_reject_counterexamples(ruff, rule, source) -> 
             "check",
             "--config",
             "engineering/ruff.toml",
+            # PLW1514 applies before Python 3.15 made UTF-8 the default (PEP 686).
+            *(["--target-version", "py314"] if rule == "PLW1514" else []),
             "--output-format",
             "json",
             "--stdin-filename",

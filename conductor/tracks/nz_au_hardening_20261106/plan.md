@@ -83,3 +83,7 @@ hardening when a future analytical package changes semantics or execution inputs
   types-jsonschema and Hypothesis pins. All seven regenerated resolutions
   match every package and hash on #242. Only the portable command header
   and the receipts change. Two independent uv runs agreed byte for byte.
+- [~] Reconcile #241 with the harness. Check the development version against
+  the supported project range. Keep the exact Python 3.15.2 qualification
+  checks for lineage, longitudinal work and Qodana. Four tests still coupled
+  the pins after the 3.15.3 development update. Verify both runtimes separately.

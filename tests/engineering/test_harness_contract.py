@@ -13,8 +13,10 @@ from pathlib import Path
 import pytest
 import yaml
 from jsonschema import Draft202012Validator
+from packaging.specifiers import SpecifierSet
 
 ROOT = Path(__file__).resolve().parents[2]
+QUALIFIED_PYTHON = "3.15.2"
 WORKFLOWS = (
     "engineering.yml",
     "community-standards.yml",
@@ -134,9 +136,15 @@ def test_release_requires_reviewed_lock_and_is_not_public_publication() -> None:
     assert "git push" not in text
 
 
+def test_development_python_is_supported_by_the_project() -> None:
+    """A development patch update must remain within the published Python range."""
+    version = (ROOT / ".python-version").read_text().strip()
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    assert version in SpecifierSet(project["requires-python"])
+
+
 @pytest.mark.parametrize("name", ["lineage-verifier.yml", "longitudinal.yml"])
 def test_setup_python_uses_the_qualified_repository_interpreter(name: str) -> None:
-    version = (ROOT / ".python-version").read_text().strip()
     workflow = yaml.load((ROOT / ".github/workflows" / name).read_text(), Loader=yaml.BaseLoader)
     inputs = [
         step["with"]["python-version"]
@@ -145,7 +153,7 @@ def test_setup_python_uses_the_qualified_repository_interpreter(name: str) -> No
         if step.get("uses", "").startswith("actions/setup-python@")
     ]
     assert inputs
-    assert all(value == version for value in inputs)
+    assert all(value == QUALIFIED_PYTHON for value in inputs)
 
 
 def test_renovate_requires_qualification_for_the_python_version_file() -> None:
@@ -660,7 +668,7 @@ def assert_qodana_job_guards(data) -> None:
     assert checkout["with"] == {"persist-credentials": "false", "submodules": "false"}
     assert set(python) == {"uses", "with"}
     assert python["uses"] == "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
-    assert python["with"] == {"python-version-file": ".python-version"}
+    assert python["with"] == {"python-version": QUALIFIED_PYTHON}
     for step in (environment, acquire):
         assert set(step) == {"name", "shell", "run"}
         assert step["shell"] == "bash"
