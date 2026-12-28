@@ -9,6 +9,11 @@
   "prConcurrentLimit": 3,
   "packageRules": [
     {
+      "description": "Voiage 3.1 requires PyArrow below 27. Revisit when the provider supports 27.",
+      "matchPackageNames": ["pyarrow"],
+      "allowedVersions": "<27"
+    },
+    {
       "matchPackageNames": [
         "numpy",
         "scipy",
