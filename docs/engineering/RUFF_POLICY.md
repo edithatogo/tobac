@@ -25,7 +25,7 @@ Preview linting requires exact rule selection (`explicit-preview-rules = true`):
 
 | Rule | Scope and qualification |
 | --- | --- |
-| PLW1514 | Explicit encoding for text reads and subprocess decoding; retained inputs are UTF-8. |
+| PLW1514 | The probe targets Python 3.14 because Ruff checks for missing text encodings before Python 3.15 only. The project still targets Python 3.15 (PEP 686). |
 | RUF039 | Raw regular-expression literals; matching behaviour retained. |
 | RUF031 | Consistent tuple subscripts; index tuples remain the same. |
 | PLC1901 | Empty-string truth checks, after verifying affected CSV cells are strings. |
