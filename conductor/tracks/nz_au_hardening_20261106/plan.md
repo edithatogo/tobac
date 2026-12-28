@@ -33,8 +33,11 @@ hardening when a future analytical package changes semantics or execution inputs
 ### Public CI maintenance, 26 December 2026
 
 - [~] Bind the read-only conflict observer to completion of Engineering
-  qualification. Keep the CodeQL dependency on the downstream jobs and
-  check the exact Scorecard and runtime pins. The current workflow linter
+  qualification. As of 28 December, also keep direct detection on same-repository
+  PRs authored and triggered by the repository owner, including reruns.
+  Verify both routes on the receiving branch. Keep the CodeQL dependency
+  on the downstream jobs and check the exact Scorecard and runtime pins.
+  The current workflow linter
   understands the cache setting on a reusable call.
 - [~] Rebuilt all seven lock and receipt pairs from the current inputs at
   751abeb. The receipts in #234 predate the updated constraints. Two clean

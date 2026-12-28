@@ -279,6 +279,7 @@ def assert_merge_conflict_observer_contract(data) -> None:
     assert set(data) == {"name", "on", "permissions", "concurrency", "jobs"}
     assert data["name"] == "Merge conflict reconciliation"
     assert data["on"] == {
+        "pull_request_target": {"types": ["opened", "reopened", "synchronize"]},
         "push": {"branches": ["main"]},
         "workflow_run": {"workflows": ["Engineering qualification"], "types": ["completed"]},
         "workflow_dispatch": "",
@@ -294,10 +295,15 @@ def assert_merge_conflict_observer_contract(data) -> None:
     assert set(job) == {"if", "uses", "with", "cache-mode"}
     assert job["cache-mode"] == "none"
     assert " ".join(job["if"].split()) == (
-        "github.event_name != 'workflow_run' || "
+        "(github.event_name != 'pull_request_target' || "
+        "(github.actor == github.repository_owner && "
+        "github.triggering_actor == github.repository_owner && "
+        "github.event.pull_request.user.login == github.repository_owner && "
+        "github.event.pull_request.head.repo.id == github.event.repository.id)) && "
+        "(github.event_name != 'workflow_run' || "
         "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
         "github.event.workflow_run.name != 'Estate merge conflict reconciliation' && "
-        "github.event.workflow_run.name != 'Reusable merge conflict reconciliation')"
+        "github.event.workflow_run.name != 'Reusable merge conflict reconciliation'))"
     )
     assert job["uses"] == (
         "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@" + revision
@@ -324,6 +330,7 @@ def test_merge_conflict_observer_follows_active_engineering_name() -> None:
         (("concurrency", "group"), "${{ github.ref }}"),
         (("on", "push", "branches"), ["*"]),
         (("on", "pull_request_target"), {"types": ["opened"]}),
+        (("on", "pull_request_target"), {"types": ["opened", "reopened", "synchronize", "edited"]}),
         (("on", "workflow_run", "workflows"), ["*"]),
         (("on", "workflow_run", "workflows"), ["Merge conflict reconciliation"]),
         (("jobs", "reconcile", "cache-mode"), "write"),
