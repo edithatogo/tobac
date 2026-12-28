@@ -43,6 +43,18 @@ new collection and external submission outside its scope.
   [maintenance guide](../docs/engineering/DEPENDENCY_MAINTENANCE.md) gives
   the lock, security and dependency graph requirements.
 
+## Dependency qualification on 28 December 2026
+
+[Run 52192675977](https://github.com/edithatogo/tobac/actions/runs/52192675977)
+resolved, installed with hashes and checked all six affected profiles on Linux
+x86_64 with Python 3.15.2. The candidate combines the SciPy stubs, JSON Schema
+stubs and Hypothesis updates in PRs #239, #240 and #242. The two typing
+dependencies numpy-typing-compat and optype also advanced. All seven receipt
+checks pass against the new inputs, including unchanged analytics.
+
+This checks Linux dependencies only. The signed native inventory still needs
+renewal by the qualified signer. There is no new scientific acceptance.
+
 ## Dependency qualification on 27 December 2026
 
 [PR 238](https://github.com/edithatogo/tobac/pull/238) restores Python 3.15.2

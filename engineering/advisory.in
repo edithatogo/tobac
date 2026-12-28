@@ -3,5 +3,5 @@
 ty==0.0.99
 pyrefly==1.4.1
 # Match the existing qualified static interface declarations.
-scipy-stubs==1.18.1.1
-types-jsonschema==4.26.0.20261006
+scipy-stubs==1.18.1.3
+types-jsonschema==4.26.0.20261224
