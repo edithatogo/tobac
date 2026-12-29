@@ -13,8 +13,10 @@ from pathlib import Path
 import pytest
 import yaml
 from jsonschema import Draft202012Validator
+from packaging.specifiers import SpecifierSet
 
 ROOT = Path(__file__).resolve().parents[2]
+QUALIFIED_PYTHON = "3.15.2"
 WORKFLOWS = (
     "engineering.yml",
     "community-standards.yml",
@@ -97,7 +99,12 @@ def test_newest_ecosystem_is_a_separate_canary_not_a_reference_overwrite() -> No
     assert "--no-build-isolation" in code
     config = tomllib.loads((ROOT / "pyproject.toml").read_text())
     assert config["project"]["requires-python"] == ">=3.15.2,<3.16"
-    assert config["project"]["dependencies"] == ["numpy==2.5.4", "scipy==1.18.1"]
+    assert config["project"]["dependencies"] == ["numpy==2.5.5", "scipy==1.18.1"]
+    reference = (ROOT / "engineering/reference-requirements.txt").read_text().splitlines()
+    runtime = (ROOT / "engineering/requirements.lock").read_text().splitlines()
+    for pin in config["project"]["dependencies"]:
+        assert pin in reference
+        assert any(line.split()[:1] == [pin] for line in runtime)
     assert "sys.version_info[:3] == (3, 15, 2)" in code
     strict = ast.parse(code)
     strict_session = next(n for n in strict.body if isinstance(n, ast.FunctionDef) and n.name == "strict_all")
@@ -127,6 +134,58 @@ def test_release_requires_reviewed_lock_and_is_not_public_publication() -> None:
     assert "id-token: write" not in text
     assert "pypa/gh-action-pypi-publish" not in text
     assert "git push" not in text
+
+
+def test_development_python_is_supported_by_the_project() -> None:
+    """A development patch update must remain within the published Python range."""
+    version = (ROOT / ".python-version").read_text().strip()
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    assert version in SpecifierSet(project["requires-python"])
+
+
+@pytest.mark.parametrize("name", ["lineage-verifier.yml", "longitudinal.yml"])
+def test_setup_python_uses_the_qualified_repository_interpreter(name: str) -> None:
+    workflow = yaml.load((ROOT / ".github/workflows" / name).read_text(), Loader=yaml.BaseLoader)
+    inputs = [
+        step["with"]["python-version"]
+        for job in workflow["jobs"].values()
+        for step in job.get("steps", [])
+        if step.get("uses", "").startswith("actions/setup-python@")
+    ]
+    assert inputs
+    assert all(value == QUALIFIED_PYTHON for value in inputs)
+
+
+def test_renovate_requires_qualification_for_the_python_version_file() -> None:
+    rules = json.loads((ROOT / "renovate.json").read_text())["packageRules"]
+    rule = next(r for r in rules if r.get("matchManagers") == ["pyenv"])
+    assert rule["matchFileNames"] == [".python-version"]
+    assert rule["matchPackageNames"] == ["python"]
+    assert rule["automerge"] is False
+    assert rule["dependencyDashboardApproval"] is True
+
+
+def test_voiage_31_pyarrow_compatibility() -> None:
+    """Renovate caps proposals while the published provider requires Arrow 26."""
+    data = json.loads((ROOT / "renovate.json").read_text())
+    (rule,) = (r for r in data["packageRules"] if r.get("matchPackageNames") == ["pyarrow"])
+    assert rule["allowedVersions"] == "<27"
+    assert "matchFileNames" not in rule
+    assert rule.get("automerge", data["automerge"]) is False
+    inputs = (ROOT / "engineering/voiage.in").read_text().splitlines()
+    assert "voiage==3.1.0" in inputs
+    pin = next(line for line in inputs if line.startswith("pyarrow=="))
+    assert pin.startswith("pyarrow==26.")
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    assert pin in project["project"]["optional-dependencies"]["interchange"]
+    for name in (
+        "reference-requirements.txt",
+        "ecosystem.in",
+        "voiage-published-requirements.in",
+        "voiage-published-requirements.txt",
+    ):
+        lines = (ROOT / "engineering" / name).read_text().splitlines()
+        assert any(line.split()[:1] == [pin] for line in lines), name
 
 
 def test_renovate_covers_profile_inputs_and_keeps_review_gates() -> None:
@@ -216,25 +275,13 @@ def assert_offline_security_caller_contract(data) -> None:
 
 def assert_merge_conflict_observer_contract(data) -> None:
     """Allow only the reviewed read-only central observer, without consumer execution."""
-    revision = "815472862ddc38564816363f1d7d98a9a83306dd"
+    revision = "f94e23c96bc1a5804a15a0c13d718cc304c72c40"
     assert set(data) == {"name", "on", "permissions", "concurrency", "jobs"}
     assert data["name"] == "Merge conflict reconciliation"
     assert data["on"] == {
-        "pull_request_target": {
-            "types": [
-                "opened",
-                "reopened",
-                "synchronize",
-                "edited",
-                "closed",
-                "ready_for_review",
-                "converted_to_draft",
-                "labeled",
-                "unlabeled",
-            ],
-        },
+        "pull_request_target": {"types": ["opened", "reopened", "synchronize"]},
         "push": {"branches": ["main"]},
-        "workflow_run": {"workflows": ["*"], "types": ["requested", "completed"]},
+        "workflow_run": {"workflows": ["Engineering qualification"], "types": ["completed"]},
         "workflow_dispatch": "",
         "schedule": [{"cron": "23 3 * * *"}],
     }
@@ -245,17 +292,32 @@ def assert_merge_conflict_observer_contract(data) -> None:
     }
     assert set(data["jobs"]) == {"reconcile"}
     job = data["jobs"]["reconcile"]
-    assert set(job) == {"if", "uses", "with"}
+    assert set(job) == {"if", "uses", "with", "cache-mode"}
+    assert job["cache-mode"] == "none"
     assert " ".join(job["if"].split()) == (
-        "github.event_name != 'workflow_run' || "
+        "(github.event_name != 'pull_request_target' || "
+        "(github.actor == github.repository_owner && "
+        "github.triggering_actor == github.repository_owner && "
+        "github.event.pull_request.user.login == github.repository_owner && "
+        "github.event.pull_request.head.repo.id == github.event.repository.id)) && "
+        "(github.event_name != 'workflow_run' || "
         "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
         "github.event.workflow_run.name != 'Estate merge conflict reconciliation' && "
-        "github.event.workflow_run.name != 'Reusable merge conflict reconciliation')"
+        "github.event.workflow_run.name != 'Reusable merge conflict reconciliation'))"
     )
     assert job["uses"] == (
         "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@" + revision
     )
     assert job["with"] == {"standards_revision": revision}
+
+
+def test_merge_conflict_observer_follows_active_engineering_name() -> None:
+    workflows = ROOT / ".github/workflows"
+    observer = yaml.load((workflows / "merge-conflict-reconcile.yml").read_text(), Loader=yaml.BaseLoader)
+    engineering = yaml.load((workflows / "engineering.yml").read_text(), Loader=yaml.BaseLoader)
+    assert_merge_conflict_observer_contract(observer)
+    assert observer["on"]["workflow_run"]["workflows"] == [engineering["name"]]
+    assert "pull_request" in engineering["on"]
 
 
 @pytest.mark.parametrize(
@@ -267,8 +329,12 @@ def assert_merge_conflict_observer_contract(data) -> None:
         (("concurrency", "cancel-in-progress"), "true"),
         (("concurrency", "group"), "${{ github.ref }}"),
         (("on", "push", "branches"), ["*"]),
-        (("on", "pull_request_target", "types"), ["opened"]),
-        (("on", "workflow_run", "types"), ["completed"]),
+        (("on", "pull_request_target"), {"types": ["opened"]}),
+        (("on", "pull_request_target"), {"types": ["opened", "reopened", "synchronize", "edited"]}),
+        (("on", "workflow_run", "workflows"), ["*"]),
+        (("on", "workflow_run", "workflows"), ["Merge conflict reconciliation"]),
+        (("jobs", "reconcile", "cache-mode"), "write"),
+        (("on", "workflow_run", "types"), ["requested", "completed"]),
         (("on", "workflow_dispatch"), {"inputs": {"source": {"default": "main"}}}),
         (("on", "pull_request"), ""),
         (("jobs", "reconcile", "if"), "true"),
@@ -607,7 +673,7 @@ def assert_qodana_job_guards(data) -> None:
     assert checkout["with"] == {"persist-credentials": "false", "submodules": "false"}
     assert set(python) == {"uses", "with"}
     assert python["uses"] == "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
-    assert python["with"] == {"python-version": "3.15.2"}
+    assert python["with"] == {"python-version": QUALIFIED_PYTHON}
     for step in (environment, acquire):
         assert set(step) == {"name", "shell", "run"}
         assert step["shell"] == "bash"
@@ -792,7 +858,7 @@ def assert_scorecard_job_guards(data) -> None:
     assert all("run" not in step for step in job["steps"])
     assert job["steps"][0]["with"]["persist-credentials"] == "false"
     analysis = job["steps"][1]
-    assert analysis["uses"] == "ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e"
+    assert analysis["uses"] == "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5"
     assert analysis["with"]["results_format"] == "sarif"
     assert analysis["with"]["results_file"] == "results.sarif"
     publish = " ".join(analysis["with"]["publish_results"].split())

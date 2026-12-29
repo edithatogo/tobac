@@ -9,6 +9,14 @@
   "prConcurrentLimit": 3,
   "packageRules": [
     {
+      "description": "Coordinate Python updates with the CI runtime assertions and native qualification",
+      "matchManagers": ["pyenv"],
+      "matchFileNames": [".python-version"],
+      "matchPackageNames": ["python"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
       "description": "Voiage 3.1 requires PyArrow below 27. Revisit when the provider supports 27.",
       "matchPackageNames": ["pyarrow"],
       "allowedVersions": "<27"

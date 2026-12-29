@@ -1,6 +1,7 @@
 # Ruff policy and bounded verification
 
-Ruff 0.17.3 targets Python 3.15. Nox `strict_all` lints and checks formatting of
+The Ruff version pinned in `engineering/audit.lock` targets Python 3.15.
+Nox `strict_all` lints and checks formatting of
 `src`, `scripts`, `tests`, `noxfile.py` and `engineering/typings`; it also executes real Ruff counterexamples
 and the existing whole-source BasedPyright gate. Root `ruff.toml` exposes the same
 policy to editors. Historical extraction bytes in `evidence`, generated outputs and
@@ -40,11 +41,13 @@ numerical reproduction are required for promotion.
 
 ## Resource controls
 
-Run expensive local commands serially through the repo-local Python 3.15.1 guard:
+The development interpreter in `.python-version` can advance independently of
+qualification. Run expensive local commands serially through the repo-local
+Python 3.15.2 guard. The command below uses the existing Nox test environment.
 
 ```sh
 .nox/tests/bin/python scripts/run_bounded.py --max-rss-mib 4096 --timeout 2400 -- \
-  uvx --python 3.15.1 --from nox==2026.10.20 nox -r -s tests strict_all reproduce
+  uvx --python 3.15.2 --from nox==2026.10.20 nox -r -s tests strict_all reproduce
 ```
 
 The same wrapper protects macOS hosted tests and qualification. It samples total RSS

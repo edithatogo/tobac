@@ -40,7 +40,7 @@ def main() -> None:
     if checked([gitleaks, "version"]).decode().strip() != "8.30.1":
         msg = "Unqualified gitleaks version"
         raise ValueError(msg)
-    if not checked([actionlint, "-version"]).decode().startswith("1.7.12\n"):
+    if not checked([actionlint, "-version"]).decode().startswith("actionlint.kjanat.dev 1.17.1\n"):
         msg = "Unqualified actionlint version"
         raise ValueError(msg)
     checked(

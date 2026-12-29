@@ -153,7 +153,7 @@ jobs:
           retention-days: 14
 
   qualification:
-    needs: [boundary, tests, quality, macos-qualification]
+    needs: [boundary, codeql, tests, quality, macos-qualification]
     if: github.event_name != 'pull_request'
     name: qualification
     runs-on: macos-latest
@@ -234,7 +234,7 @@ jobs:
           retention-days: 14
 
   artifact_provenance:
-    needs: [boundary, tests, quality, macos-qualification]
+    needs: [boundary, codeql, tests, quality, macos-qualification]
     name: macOS package provenance
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: macos-latest
@@ -291,7 +291,7 @@ jobs:
           retention-days: 14
 
   dependency_submission:
-    needs: [boundary, tests, quality, macos-qualification]
+    needs: [boundary, codeql, tests, quality, macos-qualification]
     name: Python 3.15.2 resolved dependency graph
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: macos-latest
@@ -337,7 +337,7 @@ jobs:
           retention-days: 14
 
   voiage_polars_candidate:
-    needs: [boundary, tests, quality, macos-qualification]
+    needs: [boundary, codeql, tests, quality, macos-qualification]
     if: github.event_name != 'pull_request'
     name: macOS Voiage qualification
     runs-on: macos-latest
