@@ -10,4 +10,4 @@ msgspec==0.23.0
 ty==1.5.0
 pyrefly==1.5.3
 prek==0.6.2
-pytest-gremlins==1.18.0
+pytest-gremlins==1.19.0
