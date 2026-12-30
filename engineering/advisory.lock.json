@@ -1,16 +1,16 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "advisory",
-  "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+  "resolver": "uv 0.13.15 (4beab0863 2026-12-12 aarch64-apple-darwin)",
   "command": [
-    ".venv/bin/uv",
+    ".venv-recovery/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/advisory.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/engineering/standards-locks/advisory.lock",
+    "outputs/recovery-20261230/locks/advisory.lock",
     "--universal",
     "--python-version",
     "3.15.2"
@@ -19,13 +19,13 @@
   "inputs": {
     "pyproject.toml": "4ab0fced9b6c844b6f35ed89e2348b4f5ff702f66c94917cce31d477dafa95ed",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "bfcc44c8966efeaf3460e2a28c70d02bfe4e82050bfbc934991c09a6b731efe6",
+    "engineering/reference-requirements.txt": "d9ca44f6068b22428e7072325ce23d385f03a08598139a45293bfeb2ce86f05b",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "8b6817c4117f9bcde22e5ef69d844ef7ce50f4573b0e1c6710f0c0c8389c2ee0",
+    "engineering/test-requirements.txt": "94d4609756b70ffdb4c9e9134109109ab4d861271520071f4edefad4c63e4eba",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/advisory.in": "096992101c1b62e3d741cf7e14ee97f63880828441da29697bdecbefb17fa4b9",
-    "engineering/voiage.in": "703e0873562f378d8a4eb872636e94bb3186e19961d286123d23034b273d2c7d"
+    "engineering/voiage.in": "74fdb6ce7ee7fb07b988071538356751b20a7531233033fb6c67fd41f049c7ab"
   },
-  "lock_sha256": "bd99a83a19e2febbf386b6c87983784d98e3809fe7b496009e0aee5c358451da",
+  "lock_sha256": "64e6d048ef34f1849b8430537482e827669270930b89dfbd60e3c4dea0668b24",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
