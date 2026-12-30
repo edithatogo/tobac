@@ -3,14 +3,14 @@
   "profile": "clustering",
   "resolver": "uv 0.13.15 (4beab0863 2026-12-12 aarch64-apple-darwin)",
   "command": [
-    ".venv-recovery/bin/uv",
+    "/tmp/tobac-recovery.XsgxRJ/repo/.venv-recovery/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/clustering.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/recovery-20261230/locks/clustering.lock",
+    "outputs/review/locks/clustering.lock",
     "--universal",
     "--python-version",
     "3.15.2"
@@ -21,10 +21,10 @@
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
     "engineering/reference-requirements.txt": "d9ca44f6068b22428e7072325ce23d385f03a08598139a45293bfeb2ce86f05b",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "94d4609756b70ffdb4c9e9134109109ab4d861271520071f4edefad4c63e4eba",
+    "engineering/test-requirements.txt": "2d507a7cb4b0716a66431fbd4ec66598aad94d232b9845e01dd54149036be6ae",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/clustering.in": "05166b6eec8f191eeff4351df3f8fede5cfb829ebffe6f7bcfcc7b75778274e0"
   },
-  "lock_sha256": "ce86351d4743b832ec424bfa898a05c198dfad93bbe1c9dd98ec57485eef632e",
+  "lock_sha256": "2aafadacda0ef186831582913abe4f32b3122c72dd00a03cc6742e3e9779530a",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }

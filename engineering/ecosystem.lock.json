@@ -21,12 +21,12 @@
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
     "engineering/reference-requirements.txt": "d9ca44f6068b22428e7072325ce23d385f03a08598139a45293bfeb2ce86f05b",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "94d4609756b70ffdb4c9e9134109109ab4d861271520071f4edefad4c63e4eba",
+    "engineering/test-requirements.txt": "2d507a7cb4b0716a66431fbd4ec66598aad94d232b9845e01dd54149036be6ae",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/voiage.in": "74fdb6ce7ee7fb07b988071538356751b20a7531233033fb6c67fd41f049c7ab",
     "engineering/voiage-build-requirements.txt": "24ee3609df4eb1d73a84011202e1f08cba8fff33b28f75e7e4dfc7e6890c1680",
     "engineering/ecosystem.in": "651eb75501bbba1e19c1514f0b911f2a211738b352f1ec45586fca8422e85c7b"
   },
-  "lock_sha256": "e17382ccb9b9577f191de320a01e9cf049ac597892344a4302f007d39928c83f",
+  "lock_sha256": "4efddff5cac2958b25a97aec95e691f98810b58bb549c62db44eb94f1b174196",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
