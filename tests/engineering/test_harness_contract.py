@@ -273,18 +273,39 @@ def assert_offline_security_caller_contract(data) -> None:
     assert job["with"] == {"enforce_ai": "false"}
 
 
-def assert_merge_conflict_observer_contract(data) -> None:
+def assert_merge_conflict_observer_contract(data, *, after_ci=False) -> None:
     """Allow only the reviewed read-only central observer, without consumer execution."""
     revision = "f94e23c96bc1a5804a15a0c13d718cc304c72c40"
     assert set(data) == {"name", "on", "permissions", "concurrency", "jobs"}
-    assert data["name"] == "Merge conflict reconciliation"
-    assert data["on"] == {
-        "pull_request_target": {"types": ["opened", "reopened", "synchronize"]},
-        "push": {"branches": ["main"]},
-        "workflow_run": {"workflows": ["Engineering qualification"], "types": ["completed"]},
-        "workflow_dispatch": "",
-        "schedule": [{"cron": "23 3 * * *"}],
-    }
+    if after_ci:
+        assert data["name"] == "Merge conflict reconciliation after CI"
+        assert data["on"] == {
+            "workflow_run": {"workflows": ["Engineering qualification"], "types": ["completed"]}
+        }
+        guard = (
+            "github.event_name == 'workflow_run' && "
+            "github.event.workflow_run.name == 'Engineering qualification' && "
+            "github.event.workflow_run.path == '.github/workflows/engineering.yml' && "
+            "github.event.workflow_run.head_repository.id == github.event.repository.id && "
+            "((github.event.workflow_run.event == 'push' && "
+            "github.event.workflow_run.head_branch == 'main') || "
+            "github.event.workflow_run.event == 'pull_request') && "
+            "github.actor_id == github.event.workflow_run.actor.id && "
+            "(github.event.workflow_run.actor.id == github.event.repository.owner.id || "
+            "(github.event.workflow_run.actor.type == 'Bot' && "
+            "github.event.workflow_run.actor.id == 29139614)) && "
+            "(github.triggering_actor == github.actor || github.triggering_actor == github.repository_owner)"
+        )
+    else:
+        assert data["name"] == "Merge conflict reconciliation"
+        assert data["on"] == {
+            "push": {"branches": ["main"]},
+            "workflow_dispatch": "",
+            "schedule": [{"cron": "23 3 * * *"}],
+        }
+        guard = (
+            "github.actor == github.repository_owner && github.triggering_actor == github.repository_owner"
+        )
     assert data["permissions"] == {"contents": "read", "pull-requests": "read"}
     assert data["concurrency"] == {
         "group": "merge-conflict-reconciliation",
@@ -294,32 +315,27 @@ def assert_merge_conflict_observer_contract(data) -> None:
     job = data["jobs"]["reconcile"]
     assert set(job) == {"if", "uses", "with", "cache-mode"}
     assert job["cache-mode"] == "none"
-    assert " ".join(job["if"].split()) == (
-        "(github.event_name != 'pull_request_target' || "
-        "(github.actor == github.repository_owner && "
-        "github.triggering_actor == github.repository_owner && "
-        "github.event.pull_request.user.login == github.repository_owner && "
-        "github.event.pull_request.head.repo.id == github.event.repository.id)) && "
-        "(github.event_name != 'workflow_run' || "
-        "(github.event.workflow_run.name != 'Merge conflict reconciliation' && "
-        "github.event.workflow_run.name != 'Estate merge conflict reconciliation' && "
-        "github.event.workflow_run.name != 'Reusable merge conflict reconciliation'))"
-    )
+    assert " ".join(job["if"].split()) == guard
     assert job["uses"] == (
         "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@" + revision
     )
     assert job["with"] == {"standards_revision": revision}
 
 
+def assert_ci_observer_contract(data) -> None:
+    assert_merge_conflict_observer_contract(data, after_ci=True)
+
+
 def test_merge_conflict_observer_follows_active_engineering_name() -> None:
     workflows = ROOT / ".github/workflows"
-    observer = yaml.load((workflows / "merge-conflict-reconcile.yml").read_text(), Loader=yaml.BaseLoader)
+    observer = yaml.load((workflows / "merge-conflict-ci.yml").read_text(), Loader=yaml.BaseLoader)
     engineering = yaml.load((workflows / "engineering.yml").read_text(), Loader=yaml.BaseLoader)
-    assert_merge_conflict_observer_contract(observer)
+    assert_ci_observer_contract(observer)
     assert observer["on"]["workflow_run"]["workflows"] == [engineering["name"]]
     assert "pull_request" in engineering["on"]
 
 
+@pytest.mark.parametrize("after_ci", [False, True])
 @pytest.mark.parametrize(
     ("keys", "value"),
     [
@@ -351,17 +367,16 @@ def test_merge_conflict_observer_follows_active_engineering_name() -> None:
         (("jobs", "consumer"), {"runs-on": "ubuntu-latest", "steps": []}),
     ],
 )
-def test_merge_conflict_observer_rejects_privilege_and_execution_drift(keys, value) -> None:
-    data = yaml.load(
-        (ROOT / ".github/workflows/merge-conflict-reconcile.yml").read_text(), Loader=yaml.BaseLoader
-    )
-    assert_merge_conflict_observer_contract(data)
+def test_merge_conflict_observer_rejects_privilege_and_execution_drift(keys, value, after_ci) -> None:
+    name = "merge-conflict-ci.yml" if after_ci else "merge-conflict-reconcile.yml"
+    data = yaml.load((ROOT / ".github/workflows" / name).read_text(), Loader=yaml.BaseLoader)
+    assert_merge_conflict_observer_contract(data, after_ci=after_ci)
     target = data
     for key in keys[:-1]:
-        target = target[key]
+        target = target.setdefault(key, {})
     target[keys[-1]] = value
     with pytest.raises(AssertionError):
-        assert_merge_conflict_observer_contract(data)
+        assert_merge_conflict_observer_contract(data, after_ci=after_ci)
 
 
 def assert_repository_health_job_guards(data) -> None:
@@ -427,10 +442,9 @@ def test_automatic_pull_request_workflows_are_limited_to_engineering() -> None:
         if path.suffix not in {".yml", ".yaml"}:
             continue
         data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
-        if path.name == "merge-conflict-reconcile.yml":
-            assert_merge_conflict_observer_contract(data)
-        else:
-            assert "pull_request_target" not in data["on"]
+        assert "pull_request_target" not in data["on"]
+        if path.name in {"merge-conflict-reconcile.yml", "merge-conflict-ci.yml"}:
+            assert_merge_conflict_observer_contract(data, after_ci=path.name == "merge-conflict-ci.yml")
         assert ("pull_request" in data["on"]) == (path.name == "engineering.yml")
         assert_hosted_push_branches(data, path)
 
@@ -538,6 +552,7 @@ def test_active_ci_uses_checked_local_python_and_platform_guards() -> None:
         "community-standards.yml": assert_community_metadata_job_guards,
         "opengrep-qodana.yml": assert_qodana_job_guards,
         "merge-conflict-reconcile.yml": assert_merge_conflict_observer_contract,
+        "merge-conflict-ci.yml": assert_ci_observer_contract,
     }
     for path in (ROOT / ".github/workflows").glob("*.yml"):
         data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
