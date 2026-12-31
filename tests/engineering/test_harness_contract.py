@@ -701,7 +701,7 @@ def assert_qodana_job_guards(data) -> None:
     assert set(scan) == {"name", "uses", "with"}
     assert scan["uses"] == (
         "edithatogo/repository-standards/.github/actions/opengrep-qodana-profiles@"
-        "63c3d0b76d975d00b5bf42a74ceca500311934dc"
+        "44802870fdbf1a20bb63480c870ff7ee12c5be3e"
     )
     assert scan["with"] == {
         "engine_path": "${{ runner.temp }}/opengrep-qodana/opengrep",
