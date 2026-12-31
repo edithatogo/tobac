@@ -3,14 +3,14 @@
   "profile": "voiage",
   "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
   "command": [
-    ".venv/bin/uv",
+    "/opt/hostedtoolcache/uv/0.13.15/x86_64/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/voiage.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/engineering/standards-locks/voiage.lock",
+    "outputs/engineering/lock-candidate/voiage.lock",
     "--python-version",
     "3.15.2",
     "--python-platform",
@@ -20,13 +20,13 @@
   "inputs": {
     "pyproject.toml": "4ab0fced9b6c844b6f35ed89e2348b4f5ff702f66c94917cce31d477dafa95ed",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "bfcc44c8966efeaf3460e2a28c70d02bfe4e82050bfbc934991c09a6b731efe6",
+    "engineering/reference-requirements.txt": "d9ca44f6068b22428e7072325ce23d385f03a08598139a45293bfeb2ce86f05b",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
-    "engineering/test-requirements.txt": "8b6817c4117f9bcde22e5ef69d844ef7ce50f4573b0e1c6710f0c0c8389c2ee0",
+    "engineering/test-requirements.txt": "2d507a7cb4b0716a66431fbd4ec66598aad94d232b9845e01dd54149036be6ae",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
-    "engineering/voiage.in": "703e0873562f378d8a4eb872636e94bb3186e19961d286123d23034b273d2c7d",
-    "engineering/voiage-build-requirements.txt": "3093c7e4927cf0ee615641e05a3df2918f063a8e0f2c171722c9bc2c19767725"
+    "engineering/voiage.in": "74fdb6ce7ee7fb07b988071538356751b20a7531233033fb6c67fd41f049c7ab",
+    "engineering/voiage-build-requirements.txt": "24ee3609df4eb1d73a84011202e1f08cba8fff33b28f75e7e4dfc7e6890c1680"
   },
-  "lock_sha256": "4cab3407687f5fda7931b7df4e379ce9e4e36ae5aab593e5fe9a58db487c9bb5",
+  "lock_sha256": "8e17ee461b7a1432631dd2d2a4dbd1eb1b8e0b8417f6d635118dc93de582ab56",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
