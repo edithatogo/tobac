@@ -1538,6 +1538,7 @@
     ".github/workflows/community-standards.yml",
     ".github/workflows/opengrep-qodana.yml",
     "conductor/roadmap/cicd_hardening_20261025/qodana-20261130.md",
+    ".github/workflows/merge-conflict-ci.yml",
     ".github/workflows/merge-conflict-reconcile.yml",
     "conductor/tracks/nz_au_hardening_20261106/merge-conflict-detector-adoption-20261202.md"
   ],
