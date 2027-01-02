@@ -580,9 +580,9 @@ threadpoolctl==3.8.0 \
     --hash=sha256:01080674ad7ac6182429c918a79de92da789bb448acc02fc0b620b1abd6b6137 \
     --hash=sha256:f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da
     # via scikit-learn
-typer==0.31.1 \
-    --hash=sha256:522f4f38e1ce9cc6a64a0b101e8cba74f24b474c31d9c499fcd5949ace805685 \
-    --hash=sha256:b5a177de8d2ecbb324e8793eaca60cfb7e732b50c07ccdaa6951874c3a954208
+typer==0.34.0 \
+    --hash=sha256:61cb083a192423e053bdf341f0d52b65112bf057681fffec5874fc4a301d19b9 \
+    --hash=sha256:68f2838437a9b34d51124d1959c34980bb04f7bd572741a870f400cf57437188
     # via
     #   -r engineering/voiage-published-requirements.in
     #   voiage
