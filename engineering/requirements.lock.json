@@ -1,29 +1,29 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "runtime",
-  "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+  "resolver": "uv 0.13.15 (4beab0863 2026-12-12 aarch64-apple-darwin)",
   "command": [
-    "/opt/hostedtoolcache/uv/0.13.15/x86_64/uv",
+    ".venv-lock/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/requirements.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/engineering/lock-candidate/requirements.lock",
+    "outputs/review/locks-public/requirements.lock",
     "--universal",
     "--python-version",
     "3.15.2"
   ],
   "resolver_exit_code": 0,
   "inputs": {
-    "pyproject.toml": "4ab0fced9b6c844b6f35ed89e2348b4f5ff702f66c94917cce31d477dafa95ed",
+    "pyproject.toml": "615864aaa5c792967b8cfd162ed695bd21f98747eec619ff28e287700054845d",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "d9ca44f6068b22428e7072325ce23d385f03a08598139a45293bfeb2ce86f05b",
+    "engineering/reference-requirements.txt": "14e3128b16e1867e0b9009478c7aab454b9f991f2d26b7b4bfce5b5dafafda8c",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
     "engineering/test-requirements.txt": "2d507a7cb4b0716a66431fbd4ec66598aad94d232b9845e01dd54149036be6ae",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68"
   },
-  "lock_sha256": "8f8b6eac4629f96436fa8ca961c0db87053b0acd8cb0f040927715cdea26f412",
+  "lock_sha256": "496d27150f32a536dd815a9cd66e5b313b59c5fd056c57cc57d6178d1324cd8c",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }

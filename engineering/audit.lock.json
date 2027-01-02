@@ -1,16 +1,16 @@
 {
   "schema": "tobac.lock-receipt.v1",
   "profile": "audit",
-  "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+  "resolver": "uv 0.13.15 (4beab0863 2026-12-12 aarch64-apple-darwin)",
   "command": [
-    "/opt/hostedtoolcache/uv/0.13.15/x86_64/uv",
+    ".venv-lock/bin/uv",
     "--no-config",
     "pip",
     "compile",
     "engineering/audit.in",
     "--generate-hashes",
     "--output-file",
-    "outputs/engineering/lock-candidate/audit.lock",
+    "outputs/review/locks-public/audit.lock",
     "--python-version",
     "3.15.2",
     "--python-platform",
@@ -18,15 +18,15 @@
   ],
   "resolver_exit_code": 0,
   "inputs": {
-    "pyproject.toml": "4ab0fced9b6c844b6f35ed89e2348b4f5ff702f66c94917cce31d477dafa95ed",
+    "pyproject.toml": "615864aaa5c792967b8cfd162ed695bd21f98747eec619ff28e287700054845d",
     "requirements.lock": "69f6661b3361fbfb5da70922bb771d6b32ac95f62a6682e4e35cfda4ad954b24",
-    "engineering/reference-requirements.txt": "d9ca44f6068b22428e7072325ce23d385f03a08598139a45293bfeb2ce86f05b",
+    "engineering/reference-requirements.txt": "14e3128b16e1867e0b9009478c7aab454b9f991f2d26b7b4bfce5b5dafafda8c",
     "engineering/requirements.in": "90f70a4242bedda2747b9a0b54f4ccc0d7ce082c8546fbbf7b3cc8142ce92c60",
     "engineering/test-requirements.txt": "2d507a7cb4b0716a66431fbd4ec66598aad94d232b9845e01dd54149036be6ae",
     "engineering/build-requirements.txt": "e61818825c1840d709815d11445f60662bffc81703039c949a0fa98145a3bc68",
     "engineering/audit.in": "95134db9c7e3e0f7fbee4c506cfa8d4b89a0651dab3f0d94a86c5e9fcf7bb507",
-    "engineering/tools-requirements.txt": "f18e8ac5c202917887a52b2ce7c7b8c7072810389638935b9a251d63a8117432"
+    "engineering/tools-requirements.txt": "2f09b2685faf41fefbd41e104f190a5b09e2a001f06863205f398c9e92b6ef29"
   },
-  "lock_sha256": "38a681d8599176a1a62e1c306a81b5d0b7e77001259bcc087ff64877da5ab308",
+  "lock_sha256": "28f8e6c0078dacc5012068952123d66c0f029c3fc1a574b44d650e85d4c2ec1b",
   "qualification": "candidate; review before committing; not approval or signed provenance"
 }
